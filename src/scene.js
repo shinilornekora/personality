@@ -154,10 +154,10 @@ export class Scene{
     const c=document.createElement('canvas');c.width=8192;c.height=100;const x=c.getContext('2d');x.fillStyle='#fff';x.textBaseline='middle';
     const n=sections.length,seg=c.width/n;
     sections.forEach((s,i)=>{const rep=Math.max(1,Math.round(4/n));for(let k=0;k<rep;k++){const x0=i*seg+k*seg/rep,w=seg/rep;
-      x.font='600 72px Jura';x.letterSpacing='30px';x.textAlign='center';const t=s.name.toUpperCase();x.fillText(t,x0+w/2,54);const tw=x.measureText(t).width/2+50;
-      x.font='500 40px Jura';x.letterSpacing='10px';x.globalAlpha=.8;x.textAlign='center';x.fillText(s.left,x0+w*.13,54);x.fillText(s.right,x0+w*.87,54);x.globalAlpha=1;
+      x.font='600 72px Jura,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';x.letterSpacing='30px';x.textAlign='center';const t=s.name.toUpperCase();x.fillText(t,x0+w/2,54);const tw=x.measureText(t).width/2+50;
+      x.font='500 40px Jura,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';x.letterSpacing='10px';x.globalAlpha=.8;x.textAlign='center';x.fillText(s.left,x0+w*.13,54);x.fillText(s.right,x0+w*.87,54);x.globalAlpha=1;
       const e=w*.13+90;x.fillRect(x0+e,51,Math.max(0,w/2-tw-e),5);x.fillRect(x0+w/2+tw,51,Math.max(0,w/2-tw-e),5);x.fillRect(x0-7,43,14,14+8);}});
-    const t=new THREE.CanvasTexture(c);t.anisotropy=8;t.generateMipmaps=true;this.bandMat.uniforms.uTex.value=t;}
+    const t=new THREE.CanvasTexture(c);t.anisotropy=8;t.generateMipmaps=true;this.bandMat.uniforms.uTex.value?.dispose?.();this.bandMat.uniforms.uTex.value=t;}
   makeOrgans(){
     this.organs=new THREE.Group();this.root.add(this.organs);const L=[];
     const mat=()=>new THREE.ShaderMaterial({uniforms:{...U,uOn:{value:0},uX:this.uX},transparent:true,depthTest:false,depthWrite:false,

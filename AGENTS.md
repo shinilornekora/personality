@@ -1,37 +1,44 @@
-# Инструкция для агента
+# Instructions for the agent
 
-Человек даёт тебе свои медицинские документы (фото, PDF, таблицы, выписки). Твоя задача: собрать из них `data/person.json` в формате [docs/format.md](docs/format.md) и сделать из него приложение, которое он откроет у себя.
+A person gives you their medical documents (photos, PDFs, tables, discharge summaries). Your job is to turn them into `data/person.json` in the format of [docs/format.md](docs/format.md) and build an app they open on their own computer. Talk to the person in their language.
 
-## Порядок
+## Steps
 
-1. Спроси, где лежат документы. Оригиналы только читай: не меняй, не переименовывай, не перемещай.
-2. Прочитай `docs/format.md` и начало `examples/demo.json`.
-3. Перенеси документы по одному. Веди список, какой файл уже обработан: их могут быть сотни. Одинаковые копии пропускай.
-4. Запиши результат в `data/person.json`. У каждой записи укажи `source`, чтобы её можно было сверить с оригиналом.
-5. `npm install`, затем `npm run validate -- data/person.json`. Исправь все ошибки и прочитай предупреждения.
-6. `npm run build -- data/person.json`. Готовый файл: `dist/Personality.html`.
-7. Скажи человеку, сколько страниц перенесено, что осталось неясным и какие записи ему стоит проверить самому.
+1. Ask where the documents are. Only read the originals: do not change, rename or move them.
+2. Read `docs/format.md` and the beginning of `examples/demo.json`.
+3. Transcribe the documents one by one. Keep a list of the files already done: there may be hundreds. Skip identical copies.
+4. Write the result to `data/person.json`. Give every record a `source` so it can be checked against the original. Keep the text in the language of the document and set `language`.
+5. Run `npm install`, then `npm run validate -- data/person.json`. Fix every error and read the warnings.
+6. Run `npm run build -- data/person.json`. The result is `dist/Personality.html`.
+7. Tell the person how many pages were transcribed, what stayed unclear and which records they should check themselves.
 
-## Чего нельзя
+## Never
 
-- **Не выдумывай.** Нет в документе, значит нет в файле. Не ставь диагнозов, не считай «индекс здоровья», не дополняй пропуски догадками.
-- **Не скрывай сомнения.** Неразборчивое место помечай `uncertain`, неясную дату `dateUncertain`, а в тексте оставляй `[?]`. Если врач сам поставил знак вопроса к диагнозу, сохрани его.
-- **Не переноси лишнее.** Паспорт, полис, СНИЛС, адрес, телефоны, фамилии врачей и имена родственников приложению не нужны.
-- **Не публикуй.** `data/` и `dist/` закрыты в `.gitignore`, не добавляй их в коммит и не обходи это. Не загружай данные и готовый HTML на сайты, хостинги и внешние сервисы (в том числе для распознавания), пока человек прямо не разрешит. Готовый HTML содержит всю историю целиком.
-- Не давай медицинских советов по этим данным. Это архив, а не обследование.
+- **Do not invent.** If it is not in the document, it is not in the file. Make no diagnoses, compute no "health index", fill no gaps with guesses.
+- **Do not hide doubt.** Mark an illegible spot `uncertain` and an unclear date `dateUncertain`, and leave `[?]` in the text. If the doctor put a question mark after a diagnosis, keep it.
+- **Do not copy what is not needed.** Passport, ID, insurance and social security numbers, addresses, phone numbers, doctors' surnames and relatives' names have no use in the app.
+- **Do not publish.** `data/` and `dist/` are in `.gitignore`; do not commit them or work around that. Do not upload the data or the built HTML to sites, hosting or external services (text recognition and translation included) until the person clearly allows it. The built HTML contains the whole history.
+- Give no medical advice from this data. It is an archive, not an examination.
 
-## Подсказки по разметке
+## Markup tips
 
-- `acute` ставь только острым болезням (простуда, ангина, отравление). Хронические диагнозы, плановые осмотры и контроль зрения туда не входят, иначе кривая будет врать.
-- Запись «болел с 21 февраля, сейчас здоров» тоже относится к эпизоду: `acute` и `recovered`.
-- Норму анализа бери с того же бланка. Если её там нет, не подставляй из справочника.
-- Для графика имя показателя в разных анализах должно совпадать буква в букву.
-- Вехи выбирай по записям: рождение, первая болезнь, операции, переломы, начало хронических диагнозов, последняя запись.
+- Use `acute` only for acute illnesses (a cold, tonsillitis, food poisoning). Chronic diagnoses, routine check-ups and vision checks do not belong there, or the curve will lie.
+- A record such as "was ill from 21 February, now healthy" also belongs to the episode: `acute` and `recovered`.
+- Take a lab range from the same form. If it is not there, do not fill it in from a reference book.
+- For a chart, the marker name must match letter for letter across lab tests.
+- If `spots` is omitted, points are guessed from words in the title. For languages other than English, Russian and Chinese, set `spots` yourself.
+- Choose milestones from the records: birth, first illness, operations, fractures, the start of chronic diagnoses, the last record.
 
-## Если нужно менять код
+## Translating the records
 
-- `src/main.js`: интерфейс. `SYS` системы, `SPOT` точки, `SECTIONS` разделы кольца. Новый раздел сам займёт свою дугу, но его экран надо написать.
-- `src/scene.js`: фигура, органы, кольцо и спираль (three.js).
-- `src/normalize.mjs`: перевод публичного формата во внутренний и подсчёт эпизодов.
-- `tools/`: проверка и сборка. После изменений запускай `npm test`.
-- Для примеров и скриншотов используй только `examples/demo.json`.
+Only if the person asks. `npm run strings -- data/person.json en` prints the strings without a translation; fill them in and add them to `translations.en`. Translate the meaning exactly, keep numbers, doses, question marks and `[?]`, and do not make a diagnosis sound more certain than it is. Never replace the original text.
+
+## If the code has to change
+
+- `src/i18n.mjs`: interface texts. A new language is one more object with the same keys, a line in `LANGS`, and messages in `tools/messages.mjs`.
+- `src/spots.mjs`: points on the body and the words that match them.
+- `src/main.js`: the interface. `SECTIONS` are the sections of the ring. A new section takes its own arc by itself, but its screen has to be written.
+- `src/scene.js`: figure, organs, ring and helix (three.js).
+- `src/normalize.mjs`: turns the public format into the internal one and counts episodes.
+- `tools/`: validation and build. Run `npm test` after changes.
+- Use only `examples/demo.json` for examples and screenshots.

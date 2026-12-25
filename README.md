@@ -1,77 +1,80 @@
 # Personality
 
-Вся история здоровья человека в одном круге. Трёхмерная фигура, девять систем тела, графики анализов и траектория жизни, которую можно проиграть от рождения.
+**English** · [Русский](README.ru.md) · [中文](README.zh.md)
 
-![Начальный экран](docs/img/home.jpg)
+A person's whole health history in one circle. A 3D figure, nine body systems, lab charts and a life trajectory you can play from birth.
 
-Приложение собирается в **один HTML-файл**. Он открывается двойным щелчком, работает без интернета и сам никуда не обращается. Ваши данные остаются у вас.
+![Start screen](docs/img/en/home.jpg)
 
-> На всех картинках вымышленный человек.
+The app is built into **one HTML file**. It opens with a double click, works offline and never contacts anything by itself. Your data stays with you.
 
-| Тело | Траектория |
+The interface speaks English, Russian and Chinese; switch in the corner of the screen. The records stay in the language of the documents, and their translation can live in the same file, see the [data format](docs/format.md#languages).
+
+> Every picture shows an invented person.
+
+| Body | Trajectory |
 |---|---|
-| ![Тело](docs/img/body.jpg) | ![Траектория](docs/img/path.jpg) |
+| ![Body](docs/img/en/body.jpg) | ![Trajectory](docs/img/en/path.jpg) |
 
-## Посмотреть демо
+## See the demo
 
-Нужен [Node.js](https://nodejs.org) 20 или новее.
+You need [Node.js](https://nodejs.org) 20 or newer.
 
 ```sh
 npm install
 npm run build
 ```
 
-Откройте `dist/Personality.html`.
+Open `dist/Personality.html`.
 
-## Сделать своё с помощью агента
+## Make your own with an agent
 
-1. Скачайте репозиторий и откройте папку в Claude Code или другом агенте, который умеет работать с файлами.
-2. Напишите ему, например:
+1. Download the repository and open the folder in Claude Code or another agent that can work with files.
+2. Tell it something like:
 
-   > Прочитай AGENTS.md. Мои медицинские документы лежат в папке `<путь>`. Собери из них data/person.json и сделай приложение.
+   > Read AGENTS.md. My medical documents are in `<path>`. Turn them into data/person.json and build the app.
 
-3. Агент перенесёт документы в понятную структуру, проверит её и соберёт файл. Просмотрите записи, обведённые пунктиром: там он что-то прочитал неуверенно.
+3. The agent transcribes the documents into a clear structure, checks it and builds the file. Look through the records with a dashed outline: something in them was hard to read.
 
-Помните, что облачный агент отправляет прочитанное на серверы своего разработчика. Решите, подходит ли вам это для медицинских документов.
+Remember that a cloud agent sends what it reads to its developer's servers. Decide whether that is acceptable for medical documents.
 
-## Сделать своё руками
+## Make your own by hand
 
-Создайте `data/person.json` по [описанию формата](docs/format.md), взяв за образец [`examples/demo.json`](examples/demo.json), и запустите:
+Write `data/person.json` following the [data format](docs/format.md), with [`examples/demo.json`](examples/demo.json) as a model, then run:
 
 ```sh
 npm run validate -- data/person.json
 npm run build -- data/person.json
 ```
 
-## Как устроено
+## How it works
 
 ```
-документы  →  data/person.json  →  проверка  →  dist/Personality.html
-              понятный формат      validate      один автономный файл
+documents  →  data/person.json  →  validation  →  dist/Personality.html
+              a clear format                      one standalone file
 ```
 
-| Папка | Что внутри |
+| Folder | What is inside |
 |---|---|
-| `docs/` | Формат данных и JSON-схема |
-| `examples/` | Демо: вымышленный человек |
-| `src/` | Интерфейс и 3D-сцена |
-| `tools/` | Проверка данных и сборка |
-| `mesh/` | Фигура, которая растёт от младенца до взрослого |
+| `docs/` | Data format and JSON schema |
+| `examples/` | Demo: an invented person |
+| `src/` | Interface and 3D scene |
+| `tools/` | Validation and build |
+| `mesh/` | The figure that grows from a baby to an adult |
 
-## Не выложите лишнего
+## Do not publish by accident
 
-Папки `data/` и `dist/` закрыты от коммита. Готовый HTML содержит всю историю целиком, поэтому не публикуйте его и не пересылайте случайным людям. Для показа используйте демо.
+`data/` and `dist/` are excluded from commits. The built HTML contains the entire history, so do not publish it or send it to people you do not trust. Use the demo to show the app.
 
-## Чего пока нет
+## Not there yet
 
-- Интерфейс только на русском.
-- Фигура одна, условная и мужская.
-- В кольце один раздел, «Здоровье». Кольцо умеет делиться на несколько, но их экраны ещё не написаны.
+- There is one figure, schematic and male.
+- The ring has one section, Health. It can split into several, but their screens are not written yet.
 
-Это личный архив, а не медицинское приложение: он не ставит диагнозов и не оценивает здоровье.
+This is a personal archive, not a medical app: it makes no diagnoses and does not rate your health.
 
-## Лицензия
+## License
 
-Код: [MIT](LICENSE). Фигура сделана из моделей [MakeHuman](https://github.com/makehumancommunity/makehuman) (CC0), шрифты Jura и Fira Sans Condensed (OFL), 3D на [three.js](https://threejs.org) (MIT).
+Code: [MIT](LICENSE). The figure is made from [MakeHuman](https://github.com/makehumancommunity/makehuman) models (CC0), the fonts are Jura and Fira Sans Condensed (OFL), the 3D runs on [three.js](https://threejs.org) (MIT). Chinese text uses the fonts of your system.
 
-Сделано вместе с Claude.
+Made together with Claude.

@@ -1,77 +1,95 @@
-# Формат данных
+# Data format
 
-Один JSON-файл описывает одного человека. Живой пример: [`examples/demo.json`](../examples/demo.json) (человек вымышленный). Схема для редактора и агентов: [`personality.schema.json`](personality.schema.json).
+**English** · [Русский](format.ru.md) · [中文](format.zh.md)
+
+One JSON file describes one person. A live example: [`examples/demo.json`](../examples/demo.json) (the person is invented). A schema for editors and agents: [`personality.schema.json`](personality.schema.json).
 
 ```json
 {
   "version": 1,
+  "language": "en",
   "person": { "birth": "2003-02-10", "lastRecord": "2020-07-20" },
   "source": { "pages": 120, "unclear": 38 },
   "records": [
-    { "type": "visit", "date": "2007-05-14", "title": "Ветряная оспа", "text": "Сыпь на коже, температура до 37,8",
-      "specialist": "Педиатр", "systems": ["inf"], "acute": ["inf"], "source": "IMG_0142.jpg" }
+    { "type": "visit", "date": "2007-05-14", "title": "Chickenpox", "text": "Skin rash, temperature up to 37.8",
+      "specialist": "Paediatrician", "systems": ["inf"], "acute": ["inf"], "source": "IMG_0142.jpg" }
   ]
 }
 ```
 
-Обязательны `version`, `person.birth` и хотя бы одна запись. Если `lastRecord` не указан, берётся дата последней записи.
+`version`, `person.birth` and at least one record are required. Without `lastRecord` the date of the last record is used.
 
-## Записи: `records`
+## Records: `records`
 
-| Поле | Что значит |
+| Field | Meaning |
 |---|---|
-| `type` | `visit` приём, `diagnosis` диагноз, `lab` анализ, `imaging` исследование, `event` событие, `vaccine` прививка, `allergy` аллергия, `prescription` назначения |
-| `date` | `2007-05-14`, `2007-05` или `2007`. Неполная дата сама помечается как неуверенная. Без даты запись видна только в архиве |
-| `title`, `text` | Заголовок (обычно диагноз) и подробности. Нужно хотя бы одно |
-| `systems` | К каким системам относится, см. ниже. Пусто для обычного осмотра |
-| `spots` | К каким точкам на теле относится. Если не указать, точки подбираются по словам в тексте |
-| `acute` | Системы, в которых эта запись об **острой болезни**. По ним считается траектория |
-| `recovered` | `true`, если в записи отмечено выздоровление |
-| `newEpisode` | `true`, если это новая болезнь, хотя с прошлой записи прошло мало времени |
-| `specialist` | Специальность врача, без фамилии |
-| `prescriptions` | Список строк |
-| `lab` | Показатели анализа: `name`, `value`, `unit`, `min`, `max` (норма с того же бланка), `norm` (норма словами), `uncertain` |
-| `uncertain`, `dateUncertain` | Что-то прочитано неуверенно; неуверенно прочитана дата. Запись будет обведена пунктиром |
-| `source` | Откуда запись: имя файла, номер страницы. Показывается в карточке |
+| `type` | `visit`, `diagnosis`, `lab`, `imaging`, `event`, `vaccine`, `allergy`, `prescription` |
+| `date` | `2007-05-14`, `2007-05` or `2007`. An incomplete date is marked uncertain by itself. A record without a date appears only in the archive |
+| `title`, `text` | Heading (usually the diagnosis) and details. At least one is required |
+| `systems` | Body systems the record belongs to, see below. Empty for a routine check-up |
+| `spots` | Points on the body. If omitted, they are found by English, Russian or Chinese words in the text |
+| `acute` | Systems in which this record is about an **acute illness**. The trajectory is counted from these |
+| `recovered` | `true` if the record notes recovery |
+| `newEpisode` | `true` if this is a new illness even though little time has passed since the previous record |
+| `specialist` | The doctor's specialty, without a name |
+| `prescriptions` | A list of strings |
+| `lab` | Lab markers: `name`, `value`, `unit`, `min`, `max` (range from the same form), `norm` (range in words), `uncertain` |
+| `uncertain`, `dateUncertain` | Something, or the date, was hard to read. The record gets a dashed outline |
+| `source` | Where the record comes from: file name, page number. Shown on the card |
 
-## Системы и точки
+## Systems and points
 
-| Система | Название | Встроенные точки |
+| System | Name | Built-in points |
 |---|---|---|
-| `resp` | Дыхание | `nose`, `throat`, `lungs` |
-| `gi` | Пищеварение | `liver`, `stomach`, `gut` |
-| `inf` | Инфекции и прививки | `immun` |
-| `eye` | Зрение | `eyeL`, `eyeR` |
-| `skin` | Аллергия и кожа | `skin`, `allergy` |
-| `bone` | Кости и связки | `clav` и `clavL` ключицы, `nosebone`, `spine`, `wristR` и `wrist` (левое), `knee` (правое) и `kneeL`, `achR`, `achL` |
-| `uro` | Мочеполовая | `uro` |
-| `blood` | Кровь и сердце | `hema` |
-| `neuro` | Нервная система | `nerv` |
+| `resp` | Breathing | `nose`, `throat`, `lungs` |
+| `gi` | Digestion | `liver` (gallbladder), `stomach`, `gut` |
+| `inf` | Infections and vaccines | `immun` |
+| `eye` | Vision | `eyeL`, `eyeR` |
+| `skin` | Allergy and skin | `skin`, `allergy` |
+| `bone` | Bones and ligaments | `clav` (right) and `clavL` collarbones, `nosebone`, `spine`, `wristR` and `wrist` (left), `knee` (right) and `kneeL`, `achR` and `achL` Achilles tendons |
+| `uro` | Urinary and genital | `uro` |
+| `blood` | Blood and heart | `hema` |
+| `neuro` | Nervous system | `nerv` |
 
-Системы без записей не показываются. Можно переименовать встроенную или добавить свою, и поставить свои точки:
+Systems without records are hidden. You can rename a built-in system, add your own, and place your own points:
 
 ```json
-"systems": [{ "id": "teeth", "name": "Зубы", "description": "Стоматолог" }],
-"spots": [{ "id": "jaw", "system": "teeth", "name": "Челюсть", "anchor": [0, 0.885, 0.03], "radius": 0.04 }]
+"systems": [{ "id": "teeth", "name": "Teeth", "description": "Dentist" }],
+"spots": [{ "id": "jaw", "system": "teeth", "name": "Jaw", "anchor": [0, 0.885, 0.03], "radius": 0.04 }]
 ```
 
-`anchor` задаёт место на взрослой фигуре ростом 1: `x` вправо от зрителя (это левая сторона тела), `y` вверх от пола, `z` к зрителю. Точка сама сдвигается, когда фигура взрослеет. Всего точек не больше 32, 24 из них встроенные.
+`anchor` is a place on an adult figure of height 1: `x` to the viewer's right (the left side of the body), `y` up from the floor, `z` towards the viewer. The point moves by itself as the figure grows up. There can be at most 32 points, 24 of them built in.
 
-## Остальное
+## Everything else
 
-- `growth`: замеры `{ "date", "weightKg", "heightCm", "uncertain" }`. По росту меняется фигура. Там, где замеров нет, рост условный, и приложение об этом пишет.
-- `milestones`: вехи `{ "date", "title", "system", "text" }`. Это главные точки жизни, 8–16 штук. Без них будут только рождение и последняя запись.
-- `charts`: графики по показателям из `lab`: `{ "system", "title", "unit", "note", "series": [{ "lab": "Гемоглобин (HGB)", "name": "" }] }`. В `lab` нужно точное имя показателя, рядов один или два.
-- `source.pages` и `source.unclear`: сколько страниц перенесено и сколько мест осталось неясными.
+- `growth`: measurements `{ "date", "weightKg", "heightCm", "uncertain" }`. The figure follows the height. Where there are no measurements the height is schematic, and the app says so.
+- `milestones`: `{ "date", "title", "system", "text" }`. The main points of a life, 8 to 16 of them. Without them there are only birth and the last record.
+- `charts`: charts of `lab` markers: `{ "system", "title", "unit", "note", "series": [{ "lab": "Haemoglobin (HGB)", "name": "" }] }`. `lab` needs the exact marker name; one or two series.
+- `source.pages` and `source.unclear`: how many pages were transcribed and how many spots remained unclear.
 
-## Как считается траектория
+## Languages
 
-Кривая показывает, сколько острых болезней началось за предыдущие 12 месяцев. Это счёт записей, а не оценка здоровья.
+- `language`: the language of the records, `en`, `ru` or `zh`. The app opens in it when there is no translation into the browser's language.
+- `translations`: an optional translation of the records themselves: a dictionary "string from the file": "translation" for each language. A string without a translation is shown as it is, and the archive search covers both the original and the translation.
 
-Соседние записи с одной системой в `acute` складываются в один эпизод. Новый эпизод начинается, если:
+```json
+"language": "ru",
+"translations": {
+  "en": { "Ветряная оспа": "Chickenpox", "Педиатр": "Paediatrician" },
+  "zh": { "Ветряная оспа": "水痘", "Педиатр": "儿科" }
+}
+```
 
-- с прошлой записи прошло больше 21 дня (или больше 35, если новая запись о выздоровлении);
-- в прошлой записи было `recovered`, а с неё прошло больше 3 дней;
-- у записи стоит `newEpisode`.
+To list the strings that still need a translation, ready to fill in: `npm run strings -- data/person.json en`. Built-in systems, points and record types need no translation. In `charts`, the marker name in `lab` always stays as in the original.
 
-Если одна запись относится к эпизодам двух систем, болезнь считается один раз.
+## How the trajectory is counted
+
+The curve shows how many acute illnesses began in the previous 12 months. It counts records; it does not rate health.
+
+Consecutive records with the same system in `acute` form one episode. A new episode begins if:
+
+- more than 21 days have passed since the previous record (more than 35 if the new record is about recovery);
+- the previous record had `recovered` and more than 3 days have passed since it;
+- the record has `newEpisode`.
+
+If one record belongs to episodes of two systems, the illness is counted once.

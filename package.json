@@ -1,13 +1,14 @@
 {
   "name": "personality",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Вся история человека в одном автономном файле: 3D-фигура, системы тела и траектория жизни",
+  "description": "A whole personal health history in one offline file: 3D figure, body systems and a life trajectory",
   "type": "module",
   "license": "MIT",
   "engines": { "node": ">=20" },
   "scripts": {
     "validate": "node tools/validate.mjs",
+    "strings": "node tools/strings.mjs",
     "build": "node tools/build.mjs",
     "test": "node --test"
   },
