@@ -1,0 +1,411 @@
+{
+  "$schema": "../docs/personality.schema.json",
+  "version": 1,
+  "person": {
+    "birth": "2003-02-10",
+    "lastRecord": "2020-07-20"
+  },
+  "source": {
+    "pages": 120,
+    "unclear": 38
+  },
+  "milestones": [
+    {
+      "date": "2003-02-10",
+      "title": "Рождение",
+      "text": "3400 г, 52 см."
+    },
+    {
+      "date": "2003-10-16",
+      "title": "Первая ОРВИ",
+      "system": "resp",
+      "text": "Восемь месяцев."
+    },
+    {
+      "date": "2005-05-20",
+      "title": "Дерматит",
+      "system": "skin",
+      "text": "Лёгкий, на сгибах локтей."
+    },
+    {
+      "date": "2007-05-14",
+      "title": "Ветряная оспа",
+      "system": "inf",
+      "text": "Перенёс в детском саду."
+    },
+    {
+      "date": "2008-05-12",
+      "title": "Аллергия на пыльцу",
+      "system": "skin",
+      "text": "Сезонный ринит, пробы на берёзу ++."
+    },
+    {
+      "date": "2011-10-04",
+      "title": "Гастрит",
+      "system": "gi",
+      "text": "Поверхностный, к 2014 году ремиссия."
+    },
+    {
+      "date": "2012-07-09",
+      "title": "Перелом запястья",
+      "system": "bone",
+      "text": "Упал с велосипеда, гипс на 4 недели."
+    },
+    {
+      "date": "2012-09-05",
+      "title": "Близорукость",
+      "system": "eye",
+      "text": "Первая запись: −0,50 и −0,75 дптр."
+    },
+    {
+      "date": "2018-05-22",
+      "title": "Ушиб колена",
+      "system": "bone",
+      "text": "После футбола."
+    },
+    {
+      "date": "2020-07-20",
+      "title": "Последняя запись",
+      "text": "Педиатр: здоров. Дальше в архиве ничего нет."
+    }
+  ],
+  "charts": [
+    {
+      "system": "blood",
+      "title": "Гемоглобин",
+      "unit": "г/л",
+      "series": [
+        {
+          "lab": "Гемоглобин (HGB)"
+        }
+      ]
+    },
+    {
+      "system": "blood",
+      "title": "Лейкоциты",
+      "unit": "10⁹/л",
+      "series": [
+        {
+          "lab": "Лейкоциты (WBC)"
+        }
+      ]
+    },
+    {
+      "system": "blood",
+      "title": "Лимфоциты",
+      "unit": "%",
+      "series": [
+        {
+          "lab": "Лимфоциты"
+        }
+      ]
+    },
+    {
+      "system": "blood",
+      "title": "Эритроциты",
+      "unit": "10¹²/л",
+      "series": [
+        {
+          "lab": "Эритроциты (RBC)"
+        }
+      ]
+    },
+    {
+      "system": "blood",
+      "title": "СОЭ",
+      "unit": "мм/час",
+      "series": [
+        {
+          "lab": "СОЭ"
+        }
+      ],
+      "note": "Полоса у точки показывает норму из того же бланка: она меняется с возрастом и лабораторией."
+    },
+    {
+      "system": "eye",
+      "title": "Сфера по авторефрактометру",
+      "unit": "дптр",
+      "series": [
+        {
+          "name": "правый",
+          "lab": "Сфера, правый глаз"
+        },
+        {
+          "name": "левый",
+          "lab": "Сфера, левый глаз"
+        }
+      ],
+      "note": "Чем ниже линия, тем сильнее близорукость."
+    }
+  ],
+  "growth": [
+    {
+      "date": "2003-02-10",
+      "weightKg": 3.4,
+      "heightCm": 52
+    },
+    {
+      "date": "2003-03-12",
+      "weightKg": 4.4,
+      "heightCm": 55
+    },
+    {
+      "date": "2003-05-12",
+      "weightKg": 6.5,
+      "heightCm": 62
+    },
+    {
+      "date": "2003-08-11",
+      "weightKg": 8.1,
+      "heightCm": 68
+    },
+    {
+      "date": "2003-11-10",
+      "weightKg": 9.4,
+      "heightCm": 73
+    },
+    {
+      "date": "2004-02-09",
+      "weightKg": 10.4,
+      "heightCm": 77
+    },
+    {
+      "date": "2004-08-10",
+      "weightKg": 11.9,
+      "heightCm": 83
+    },
+    {
+      "date": "2005-02-08",
+      "weightKg": 13.0,
+      "heightCm": 88
+    },
+    {
+      "date": "2006-02-08",
+      "weightKg": 15.1,
+      "heightCm": 97
+    },
+    {
+      "date": "2020-02-25",
+      "weightKg": 63
+    }
+  ],
+  "records": [
+    {"type": "vaccine", "date": "2003-02-12", "title": "Гепатит B (1)", "text": "Реакции нет", "systems": ["inf"], "source": "demo_060.jpg"},
+    {"type": "vaccine", "date": "2003-02-14", "title": "БЦЖ", "text": "Реакции нет", "systems": ["inf"], "source": "demo_062.jpg"},
+    {"type": "vaccine", "date": "2003-03-11", "title": "Гепатит B (2)", "text": "Реакции нет", "systems": ["inf"], "source": "demo_064.jpg"},
+    {"type": "visit", "date": "2003-03-12", "title": "Здоров", "text": "Плановый осмотр, 1 мес", "specialist": "Педиатр", "source": "demo_066.jpg"},
+    {"type": "visit", "date": "2003-04-08", "title": "Мышечная дистония", "text": "Плановый осмотр, 2 мес", "specialist": "Невролог", "systems": ["neuro"], "source": "demo_098.jpg"},
+    {"type": "visit", "date": "2003-04-11", "title": "Здоров", "text": "Плановый осмотр, 2 мес", "specialist": "Педиатр", "source": "demo_067.jpg"},
+    {"type": "visit", "date": "2003-05-12", "title": "Здоров", "text": "Плановый осмотр, 3 мес", "specialist": "Педиатр", "source": "demo_069.jpg"},
+    {"type": "vaccine", "date": "2003-05-13", "title": "АКДС, полиомиелит (1)", "text": "Реакции нет", "systems": ["inf"], "source": "demo_065.jpg"},
+    {"type": "visit", "date": "2003-06-03", "title": "Функциональное нарушение кишечника", "text": "Колики", "specialist": "Гастроэнтеролог", "systems": ["gi"], "source": "demo_119.jpg"},
+    {"type": "visit", "date": "2003-06-11", "title": "Здоров", "text": "Плановый осмотр, 4 мес", "specialist": "Педиатр", "source": "demo_071.jpg"},
+    {"type": "vaccine", "date": "2003-07-01", "title": "АКДС, полиомиелит (2)", "text": "Реакции нет", "systems": ["inf"], "source": "demo_067.jpg"},
+    {"type": "visit", "date": "2003-08-11", "title": "Здоров", "text": "Плановый осмотр, 6 мес", "specialist": "Педиатр", "source": "demo_072.jpg"},
+    {"type": "visit", "date": "2003-08-12", "title": "Нервная система без патологии", "text": "Плановый осмотр, 6 мес", "specialist": "Невролог", "systems": ["neuro"], "source": "demo_100.jpg"},
+    {"type": "vaccine", "date": "2003-08-14", "title": "АКДС, полиомиелит (3)", "text": "Реакции нет", "systems": ["inf"], "source": "demo_068.jpg"},
+    {"type": "visit", "date": "2003-10-16", "title": "Острый бронхит", "text": "Влажный кашель, температура до 38,0", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Парацетамол · при температуре выше 38,5", "Полоскание горла · 5 р/д"], "source": "demo_001.jpg"},
+    {"type": "visit", "date": "2003-10-19", "title": "Острый бронхит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_003.jpg"},
+    {"type": "visit", "date": "2003-10-25", "title": "Острый бронхит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_004.jpg"},
+    {"type": "visit", "date": "2003-11-10", "title": "Здоров", "text": "Плановый осмотр, 9 мес", "specialist": "Педиатр", "source": "demo_073.jpg"},
+    {"type": "visit", "date": "2004-02-09", "title": "Здоров", "text": "Плановый осмотр, 12 мес", "specialist": "Педиатр", "source": "demo_074.jpg"},
+    {"type": "visit", "date": "2004-02-11", "title": "ОРВИ, острый ринит", "text": "Насморк, температура до 37,6", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "uncertain": true, "source": "demo_006.jpg"},
+    {"type": "visit", "date": "2004-02-15", "title": "ОРВИ, острый ринит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_007.jpg"},
+    {"type": "lab", "date": "2004-02-16", "title": "Общий анализ крови", "systems": ["blood"], "lab": [{"name": "Гемоглобин (HGB)", "value": 118, "unit": "г/л", "min": 105, "max": 140}, {"name": "Лейкоциты (WBC)", "value": 8.9, "unit": "10^9/л", "min": 6, "max": 15}, {"name": "Эритроциты (RBC)", "value": 4.3, "unit": "10^12/л", "min": 3.9, "max": 5.3}, {"name": "Лимфоциты", "value": 55, "unit": "%", "min": 40, "max": 65}, {"name": "СОЭ", "value": 7, "unit": "мм/час", "min": 2, "max": 10}], "source": "demo_035.jpg"},
+    {"type": "lab", "date": "2004-02-16", "title": "Общий анализ мочи", "systems": ["uro"], "lab": [{"name": "Удельный вес", "value": "1018"}, {"name": "Белок", "value": "не обнаружен"}], "source": "demo_037.jpg"},
+    {"type": "vaccine", "date": "2004-02-17", "title": "Корь, краснуха, паротит", "text": "Реакции нет", "systems": ["inf"], "source": "demo_069.jpg"},
+    {"type": "visit", "date": "2004-02-19", "title": "ОРВИ, острый ринит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_008.jpg"},
+    {"type": "visit", "date": "2004-03-03", "title": "ОРВИ, острый ринит", "text": "Насморк, температура до 37,6", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "source": "demo_010.jpg"},
+    {"type": "visit", "date": "2004-03-13", "title": "ОРВИ, острый ринит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_012.jpg"},
+    {"type": "visit", "date": "2004-08-10", "title": "Здоров", "text": "Плановый осмотр, 18 мес", "specialist": "Педиатр", "source": "demo_075.jpg"},
+    {"type": "vaccine", "date": "2004-09-01", "title": "АКДС, полиомиелит (R1)", "text": "Реакции нет", "systems": ["inf"], "source": "demo_070.jpg"},
+    {"type": "visit", "date": "2004-09-16", "title": "Острый бронхит", "text": "Влажный кашель, температура до 38,0", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "source": "demo_014.jpg"},
+    {"type": "visit", "date": "2004-09-20", "title": "Острый бронхит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_015.jpg"},
+    {"type": "visit", "date": "2004-09-24", "title": "Острый бронхит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_017.jpg"},
+    {"type": "visit", "date": "2005-01-08", "title": "ОРВИ, острый трахеит", "text": "Сухой кашель, температура до 37,9", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "source": "demo_018.jpg"},
+    {"type": "visit", "date": "2005-01-11", "title": "ОРВИ, острый трахеит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_020.jpg"},
+    {"type": "visit", "date": "2005-01-16", "title": "ОРВИ, острый трахеит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_022.jpg"},
+    {"type": "visit", "date": "2005-02-08", "title": "Здоров", "text": "Плановый осмотр, 24 мес", "specialist": "Педиатр", "source": "demo_076.jpg"},
+    {"type": "visit", "date": "2005-03-04", "title": "ОРВИ", "text": "Слабость, температура до 38,4", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "uncertain": true, "source": "demo_023.jpg"},
+    {"type": "visit", "date": "2005-03-07", "title": "ОРВИ, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_025.jpg"},
+    {"type": "visit", "date": "2005-03-15", "title": "ОРВИ, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_027.jpg"},
+    {"type": "allergy", "date": "2005-05-19", "title": "Сыпь на цитрусовые", "systems": ["skin"], "source": "demo_112.jpg"},
+    {"type": "visit", "date": "2005-05-20", "title": "Атопический дерматит, лёгкий", "text": "Сухость кожи на сгибах локтей", "specialist": "Педиатр", "systems": ["skin"], "source": "demo_118.jpg"},
+    {"type": "visit", "date": "2005-09-04", "title": "ОРВИ", "text": "Слабость, температура до 38,4", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_029.jpg"},
+    {"type": "visit", "date": "2005-09-08", "title": "ОРВИ, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_030.jpg"},
+    {"type": "visit", "date": "2005-09-14", "title": "ОРВИ, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_032.jpg"},
+    {"type": "visit", "date": "2005-11-09", "title": "ОРВИ, острый ринит", "text": "Насморк, температура до 37,6", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "source": "demo_033.jpg"},
+    {"type": "visit", "date": "2005-11-17", "title": "ОРВИ, острый ринит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_034.jpg"},
+    {"type": "visit", "date": "2006-01-09", "title": "ОРВИ, острый фарингит", "text": "Боль в горле, температура до 38,1", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "uncertain": true, "source": "demo_036.jpg"},
+    {"type": "visit", "date": "2006-01-12", "title": "ОРВИ, острый фарингит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_037.jpg"},
+    {"type": "visit", "date": "2006-01-19", "title": "ОРВИ, острый фарингит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_039.jpg"},
+    {"type": "visit", "date": "2006-02-06", "title": "ОРВИ, острый ринит", "text": "Насморк, температура до 37,6", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "source": "demo_040.jpg"},
+    {"type": "visit", "date": "2006-02-08", "title": "Здоров", "text": "Плановый осмотр, 36 мес", "specialist": "Педиатр", "source": "demo_077.jpg"},
+    {"type": "visit", "date": "2006-02-09", "title": "ОРВИ, острый ринит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_041.jpg"},
+    {"type": "visit", "date": "2006-02-15", "title": "ОРВИ, острый ринит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_043.jpg"},
+    {"type": "lab", "date": "2006-03-13", "title": "Общий анализ крови", "systems": ["blood"], "uncertain": true, "lab": [{"name": "Гемоглобин (HGB)", "value": 121, "unit": "г/л", "min": 110, "max": 145}, {"name": "Лейкоциты (WBC)", "value": 10.8, "unit": "10^9/л", "min": 5.5, "max": 12}, {"name": "Эритроциты (RBC)", "value": 4.4, "unit": "10^12/л", "min": 3.9, "max": 5.3}, {"name": "Лимфоциты", "value": 48, "unit": "%", "min": 32, "max": 55}, {"name": "СОЭ", "value": 14, "unit": "мм/час", "min": 2, "max": 10, "uncertain": true}], "source": "demo_038.jpg"},
+    {"type": "lab", "date": "2006-03-13", "title": "Общий анализ мочи", "systems": ["uro"], "lab": [{"name": "Удельный вес", "value": "1018"}, {"name": "Белок", "value": "не обнаружен"}], "source": "demo_039.jpg"},
+    {"type": "visit", "date": "2006-03-14", "title": "Здоров", "text": "Осмотр, 3 года", "specialist": "Окулист", "systems": ["eye"], "source": "demo_033.jpg"},
+    {"type": "visit", "date": "2006-09-03", "title": "ОРВИ, острый трахеит", "text": "Сухой кашель, температура до 37,9", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_045.jpg"},
+    {"type": "visit", "date": "2006-09-06", "title": "ОРВИ, острый трахеит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_046.jpg"},
+    {"type": "visit", "date": "2006-09-11", "title": "ОРВИ, острый трахеит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_047.jpg"},
+    {"type": "visit", "date": "2006-10-13", "title": "Острый бронхит", "text": "Влажный кашель, температура до 38,0", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "source": "demo_049.jpg"},
+    {"type": "visit", "date": "2006-10-24", "title": "Острый бронхит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_050.jpg"},
+    {"type": "visit", "date": "2006-11-10", "title": "Острый бронхит", "text": "Влажный кашель, температура до 38,0", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_051.jpg"},
+    {"type": "visit", "date": "2006-11-19", "title": "Острый бронхит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_053.jpg"},
+    {"type": "visit", "date": "2006-12-16", "title": "ОРВИ, острый фарингит", "text": "Боль в горле, температура до 38,1", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_054.jpg"},
+    {"type": "visit", "date": "2006-12-25", "title": "ОРВИ, острый фарингит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_056.jpg"},
+    {"type": "visit", "date": "2007-01-04", "title": "ОРВИ, острый ринит", "text": "Насморк, температура до 37,6", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "source": "demo_057.jpg"},
+    {"type": "visit", "date": "2007-01-08", "title": "ОРВИ, острый ринит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_059.jpg"},
+    {"type": "visit", "date": "2007-01-15", "title": "ОРВИ, острый ринит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_061.jpg"},
+    {"type": "visit", "date": "2007-05-14", "title": "Ветряная оспа", "text": "Сыпь на коже, температура до 37,8", "specialist": "Педиатр · на дому", "systems": ["inf"], "acute": ["inf"], "prescriptions": ["Обработка элементов сыпи"], "source": "demo_054.jpg"},
+    {"type": "visit", "date": "2007-05-17", "title": "Ветряная оспа, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["inf"], "acute": ["inf"], "source": "demo_055.jpg"},
+    {"type": "visit", "date": "2007-05-23", "title": "Ветряная оспа, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["inf"], "acute": ["inf"], "recovered": true, "source": "demo_056.jpg"},
+    {"type": "visit", "date": "2007-08-24", "title": "Здоров", "text": "Осмотр перед учебным годом", "specialist": "Педиатр", "source": "demo_079.jpg"},
+    {"type": "visit", "date": "2007-09-11", "title": "ОРВИ, острый трахеит", "text": "Сухой кашель, температура до 37,9", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "source": "demo_062.jpg"},
+    {"type": "visit", "date": "2007-09-14", "title": "ОРВИ, острый трахеит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_064.jpg"},
+    {"type": "visit", "date": "2007-09-19", "title": "ОРВИ, острый трахеит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_066.jpg"},
+    {"type": "visit", "date": "2007-10-17", "title": "ОРВИ, острый фарингит", "text": "Боль в горле, температура до 38,1", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "uncertain": true, "source": "demo_068.jpg"},
+    {"type": "visit", "date": "2007-10-21", "title": "ОРВИ, острый фарингит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_070.jpg"},
+    {"type": "visit", "date": "2007-10-26", "title": "ОРВИ, острый фарингит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_071.jpg"},
+    {"type": "visit", "date": "2007-11-05", "title": "ОРВИ, острый ринит", "text": "Насморк, температура до 37,6", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Парацетамол · при температуре выше 38,5", "Полоскание горла · 5 р/д"], "source": "demo_072.jpg"},
+    {"type": "visit", "date": "2007-11-08", "title": "ОРВИ, острый ринит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_074.jpg"},
+    {"type": "visit", "date": "2007-11-14", "title": "ОРВИ, острый ринит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_076.jpg"},
+    {"type": "visit", "date": "2007-12-13", "title": "ОРВИ, острый трахеит", "text": "Сухой кашель, температура до 37,9", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_077.jpg"},
+    {"type": "visit", "date": "2007-12-16", "title": "ОРВИ, острый трахеит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_078.jpg"},
+    {"type": "visit", "date": "2007-12-24", "title": "ОРВИ, острый трахеит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_080.jpg"},
+    {"type": "visit", "date": "2008-01-12", "title": "ОРВИ, острый ринит", "text": "Насморк, температура до 37,6", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_082.jpg"},
+    {"type": "visit", "date": "2008-01-22", "title": "ОРВИ, острый ринит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_083.jpg"},
+    {"type": "visit", "date": "2008-03-04", "title": "ОРВИ, острый ринит", "text": "Насморк, температура до 37,6", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Парацетамол · при температуре выше 38,5", "Полоскание горла · 5 р/д"], "source": "demo_084.jpg"},
+    {"type": "visit", "date": "2008-03-07", "title": "ОРВИ, острый ринит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_086.jpg"},
+    {"type": "visit", "date": "2008-03-14", "title": "ОРВИ, острый ринит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_087.jpg"},
+    {"type": "visit", "date": "2008-05-12", "title": "Аллергический ринит, сезонный", "text": "Чихание, слезотечение в мае", "specialist": "Аллерголог", "systems": ["skin"], "prescriptions": ["Антигистаминный препарат · 14 дней"], "source": "demo_113.jpg"},
+    {"type": "visit", "date": "2008-08-09", "title": "Здоров", "text": "Осмотр перед учебным годом", "specialist": "Педиатр", "source": "demo_081.jpg"},
+    {"type": "visit", "date": "2008-11-17", "title": "ОРВИ", "text": "Слабость, температура до 38,4", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "source": "demo_088.jpg"},
+    {"type": "visit", "date": "2008-11-21", "title": "ОРВИ, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_089.jpg"},
+    {"type": "visit", "date": "2008-11-28", "title": "ОРВИ, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_091.jpg"},
+    {"type": "visit", "date": "2009-01-04", "title": "ОРВИ, острый ринит", "text": "Насморк, температура до 37,6", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_093.jpg"},
+    {"type": "visit", "date": "2009-01-14", "title": "ОРВИ, острый ринит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_095.jpg"},
+    {"type": "visit", "date": "2009-08-20", "title": "Нервная система без патологии", "text": "Осмотр перед школой", "specialist": "Невролог", "systems": ["neuro"], "source": "demo_101.jpg"},
+    {"type": "visit", "date": "2009-08-23", "title": "Здоров", "text": "Осмотр перед учебным годом", "specialist": "Педиатр", "source": "demo_083.jpg"},
+    {"type": "lab", "date": "2009-08-24", "title": "Общий анализ крови", "systems": ["blood"], "lab": [{"name": "Гемоглобин (HGB)", "value": 127, "unit": "г/л", "min": 115, "max": 145}, {"name": "Лейкоциты (WBC)", "value": 7.1, "unit": "10^9/л", "min": 4.5, "max": 11}, {"name": "Эритроциты (RBC)", "value": 4.5, "unit": "10^12/л", "min": 4.0, "max": 5.2}, {"name": "Лимфоциты", "value": 42, "unit": "%", "min": 30, "max": 50}, {"name": "СОЭ", "value": 6, "unit": "мм/час", "min": 2, "max": 10}], "source": "demo_040.jpg"},
+    {"type": "lab", "date": "2009-08-24", "title": "Общий анализ мочи", "systems": ["uro"], "lab": [{"name": "Удельный вес", "value": "1018"}, {"name": "Белок", "value": "не обнаружен"}], "source": "demo_041.jpg"},
+    {"type": "vaccine", "date": "2009-09-02", "title": "Корь, краснуха, паротит (R)", "text": "Реакции нет", "systems": ["inf"], "source": "demo_072.jpg"},
+    {"type": "visit", "date": "2009-10-10", "title": "Острый бронхит", "text": "Влажный кашель, температура до 38,0", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Парацетамол · при температуре выше 38,5", "Полоскание горла · 5 р/д"], "source": "demo_096.jpg"},
+    {"type": "visit", "date": "2009-10-13", "title": "Острый бронхит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_098.jpg"},
+    {"type": "visit", "date": "2009-10-18", "title": "Острый бронхит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_100.jpg"},
+    {"type": "visit", "date": "2009-11-06", "title": "ОРВИ, острый ринит", "text": "Насморк, температура до 37,6", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_102.jpg"},
+    {"type": "visit", "date": "2009-11-16", "title": "ОРВИ, острый ринит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_103.jpg"},
+    {"type": "visit", "date": "2009-12-07", "title": "ОРВИ, острый трахеит", "text": "Сухой кашель, температура до 37,9", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "source": "demo_104.jpg"},
+    {"type": "visit", "date": "2009-12-11", "title": "ОРВИ, острый трахеит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_106.jpg"},
+    {"type": "visit", "date": "2009-12-18", "title": "ОРВИ, острый трахеит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_107.jpg"},
+    {"type": "vaccine", "date": "2010-03-02", "title": "АДС-М", "text": "Реакции нет", "systems": ["inf"], "source": "demo_074.jpg"},
+    {"type": "visit", "date": "2010-03-06", "title": "ОРВИ, острый трахеит", "text": "Сухой кашель, температура до 37,9", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_108.jpg"},
+    {"type": "visit", "date": "2010-03-09", "title": "ОРВИ, острый трахеит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_110.jpg"},
+    {"type": "visit", "date": "2010-03-15", "title": "ОРВИ, острый трахеит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_112.jpg"},
+    {"type": "visit", "date": "2010-05-17", "title": "Аллергический ринит, сезонный", "text": "Повторно весной", "specialist": "Аллерголог", "systems": ["skin"], "prescriptions": ["Антигистаминный препарат · 14 дней"], "source": "demo_114.jpg"},
+    {"type": "lab", "date": "2010-05-20", "title": "Кожные аллергопробы", "systems": ["skin"], "lab": [{"name": "Пыльца берёзы", "value": "++"}, {"name": "Домашняя пыль", "value": "отрицательно"}, {"name": "Шерсть кошки", "value": "отрицательно"}], "source": "demo_117.jpg"},
+    {"type": "visit", "date": "2010-08-10", "title": "Здоров", "text": "Осмотр перед учебным годом", "specialist": "Педиатр", "source": "demo_084.jpg"},
+    {"type": "visit", "date": "2010-09-05", "title": "ОРВИ, острый фарингит", "text": "Боль в горле, температура до 38,1", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "source": "demo_113.jpg"},
+    {"type": "visit", "date": "2010-09-08", "title": "ОРВИ, острый фарингит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_115.jpg"},
+    {"type": "visit", "date": "2010-09-14", "title": "ОРВИ, острый фарингит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_116.jpg"},
+    {"type": "visit", "date": "2011-06-06", "title": "Острый гастроэнтерит", "text": "Тошнота, температура до 37,5", "specialist": "Педиатр · на дому", "systems": ["gi"], "acute": ["gi"], "prescriptions": ["Раствор для регидратации · дробно"], "uncertain": true, "source": "demo_058.jpg"},
+    {"type": "visit", "date": "2011-06-10", "title": "Острый гастроэнтерит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["gi"], "acute": ["gi"], "source": "demo_060.jpg"},
+    {"type": "visit", "date": "2011-06-15", "title": "Острый гастроэнтерит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["gi"], "acute": ["gi"], "recovered": true, "source": "demo_062.jpg"},
+    {"type": "visit", "date": "2011-08-10", "title": "Здоров", "text": "Осмотр перед учебным годом", "specialist": "Педиатр", "source": "demo_085.jpg"},
+    {"type": "visit", "date": "2011-09-17", "title": "ОРВИ, острый трахеит", "text": "Сухой кашель, температура до 37,9", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "source": "demo_118.jpg"},
+    {"type": "visit", "date": "2011-09-21", "title": "ОРВИ, острый трахеит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_000.jpg"},
+    {"type": "visit", "date": "2011-09-27", "title": "ОРВИ, острый трахеит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_001.jpg"},
+    {"type": "visit", "date": "2011-10-04", "title": "Гастрит, поверхностный", "text": "Боль в животе после еды", "specialist": "Гастроэнтеролог", "systems": ["gi"], "prescriptions": ["Режим питания"], "source": "demo_001.jpg"},
+    {"type": "lab", "date": "2011-10-06", "title": "Общий анализ крови", "systems": ["blood"], "lab": [{"name": "Гемоглобин (HGB)", "value": 109, "unit": "г/л", "min": 115, "max": 145}, {"name": "Лейкоциты (WBC)", "value": 6.8, "unit": "10^9/л", "min": 4.5, "max": 11}, {"name": "Эритроциты (RBC)", "value": 4.2, "unit": "10^12/л", "min": 4.0, "max": 5.2}, {"name": "Лимфоциты", "value": 39, "unit": "%", "min": 28, "max": 48}, {"name": "СОЭ", "value": 8, "unit": "мм/час", "min": 2, "max": 12}], "source": "demo_043.jpg"},
+    {"type": "lab", "date": "2011-10-06", "title": "Общий анализ мочи", "systems": ["uro"], "lab": [{"name": "Удельный вес", "value": "1018"}, {"name": "Белок", "value": "не обнаружен"}], "source": "demo_044.jpg"},
+    {"type": "imaging", "date": "2011-10-11", "title": "УЗИ органов брюшной полости", "text": "Желчный пузырь: небольшой перегиб. Остальное без особенностей", "systems": ["gi"], "source": "demo_004.jpg"},
+    {"type": "visit", "date": "2011-12-06", "title": "Гастрит, улучшение", "text": "Боли реже", "specialist": "Гастроэнтеролог", "systems": ["gi"], "prescriptions": ["Режим питания"], "source": "demo_002.jpg"},
+    {"type": "visit", "date": "2011-12-07", "title": "ОРВИ, острый ринит", "text": "Насморк, температура до 37,6", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_003.jpg"},
+    {"type": "visit", "date": "2011-12-17", "title": "ОРВИ, острый ринит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_005.jpg"},
+    {"type": "visit", "date": "2012-01-09", "title": "ОРВИ, острый фарингит", "text": "Боль в горле, температура до 38,1", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Парацетамол · при температуре выше 38,5", "Полоскание горла · 5 р/д"], "uncertain": true, "source": "demo_007.jpg"},
+    {"type": "visit", "date": "2012-01-18", "title": "ОРВИ, острый фарингит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_008.jpg"},
+    {"type": "lab", "date": "2012-03-12", "title": "Общий анализ крови", "systems": ["blood"], "lab": [{"name": "Гемоглобин (HGB)", "value": 126, "unit": "г/л", "min": 115, "max": 145}, {"name": "Лейкоциты (WBC)", "value": 6.2, "unit": "10^9/л", "min": 4.5, "max": 11}, {"name": "Эритроциты (RBC)", "value": 4.5, "unit": "10^12/л", "min": 4.0, "max": 5.2}, {"name": "Лимфоциты", "value": 38, "unit": "%", "min": 28, "max": 48}, {"name": "СОЭ", "value": 5, "unit": "мм/час", "min": 2, "max": 12}], "source": "demo_046.jpg"},
+    {"type": "lab", "date": "2012-03-12", "title": "Общий анализ мочи", "systems": ["uro"], "lab": [{"name": "Удельный вес", "value": "1018"}, {"name": "Белок", "value": "не обнаружен"}], "source": "demo_047.jpg"},
+    {"type": "visit", "date": "2012-07-09", "title": "Перелом левой лучевой кости без смещения", "text": "Упал с велосипеда", "specialist": "Ортопед", "systems": ["bone"], "prescriptions": ["Гипс · 4 недели"], "source": "demo_103.jpg"},
+    {"type": "imaging", "date": "2012-07-09", "title": "Рентгенография левого запястья", "text": "Линия перелома лучевой кости, отломки не смещены", "systems": ["bone"], "source": "demo_104.jpg"},
+    {"type": "visit", "date": "2012-08-08", "title": "Здоров", "text": "Осмотр перед учебным годом", "specialist": "Педиатр", "source": "demo_086.jpg"},
+    {"type": "visit", "date": "2012-08-08", "title": "Перелом левой лучевой кости, сросся", "text": "Гипс снят", "specialist": "Ортопед", "systems": ["bone"], "source": "demo_105.jpg"},
+    {"type": "visit", "date": "2012-09-05", "title": "Миопия слабой степени обоих глаз", "text": "Контроль зрения", "specialist": "Окулист", "systems": ["eye"], "source": "demo_007.jpg"},
+    {"type": "lab", "date": "2012-09-05", "title": "Авторефрактометрия", "systems": ["eye"], "lab": [{"name": "Сфера, правый глаз", "value": -0.5, "unit": "дптр"}, {"name": "Сфера, левый глаз", "value": -0.75, "unit": "дптр"}], "source": "demo_008.jpg"},
+    {"type": "visit", "date": "2012-10-13", "title": "ОРВИ, острый ринит", "text": "Насморк, температура до 37,6", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "uncertain": true, "source": "demo_010.jpg"},
+    {"type": "visit", "date": "2012-10-16", "title": "ОРВИ, острый ринит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_011.jpg"},
+    {"type": "visit", "date": "2012-10-22", "title": "ОРВИ, острый ринит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_013.jpg"},
+    {"type": "visit", "date": "2012-11-05", "title": "ОРВИ, острый трахеит", "text": "Сухой кашель, температура до 37,9", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_014.jpg"},
+    {"type": "visit", "date": "2012-11-14", "title": "ОРВИ, острый трахеит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_015.jpg"},
+    {"type": "visit", "date": "2013-03-11", "title": "ОРВИ, острый трахеит", "text": "Сухой кашель, температура до 37,9", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_016.jpg"},
+    {"type": "visit", "date": "2013-03-15", "title": "ОРВИ, острый трахеит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_017.jpg"},
+    {"type": "visit", "date": "2013-03-19", "title": "ОРВИ, острый трахеит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_019.jpg"},
+    {"type": "visit", "date": "2013-05-14", "title": "Аллергический ринит, сезонный", "text": "Заложенность носа в мае", "specialist": "Аллерголог", "systems": ["skin"], "prescriptions": ["Антигистаминный препарат · 14 дней"], "source": "demo_115.jpg"},
+    {"type": "visit", "date": "2013-08-08", "title": "Здоров", "text": "Осмотр перед учебным годом", "specialist": "Педиатр", "source": "demo_087.jpg"},
+    {"type": "visit", "date": "2013-09-09", "title": "Миопия слабой степени обоих глаз", "text": "Контроль зрения", "specialist": "Окулист", "systems": ["eye"], "source": "demo_010.jpg"},
+    {"type": "lab", "date": "2013-09-09", "title": "Авторефрактометрия", "systems": ["eye"], "lab": [{"name": "Сфера, правый глаз", "value": -0.75, "unit": "дптр"}, {"name": "Сфера, левый глаз", "value": -1.0, "unit": "дптр"}], "source": "demo_012.jpg"},
+    {"type": "visit", "date": "2013-09-18", "title": "Сколиотическая осанка", "text": "Плановый осмотр", "specialist": "Ортопед", "systems": ["bone"], "prescriptions": ["Плавание · 2 раза в неделю"], "source": "demo_107.jpg"},
+    {"type": "visit", "date": "2014-03-18", "title": "Гастрит, ремиссия", "text": "Жалоб нет", "specialist": "Гастроэнтеролог", "systems": ["gi"], "prescriptions": ["Режим питания"], "source": "demo_003.jpg"},
+    {"type": "visit", "date": "2014-08-12", "title": "Здоров", "text": "Осмотр перед учебным годом", "specialist": "Педиатр", "source": "demo_089.jpg"},
+    {"type": "visit", "date": "2014-09-08", "title": "Миопия слабой степени обоих глаз", "text": "Контроль зрения", "specialist": "Окулист", "systems": ["eye"], "source": "demo_014.jpg"},
+    {"type": "lab", "date": "2014-09-08", "title": "Авторефрактометрия", "systems": ["eye"], "lab": [{"name": "Сфера, правый глаз", "value": -1.25, "unit": "дптр"}, {"name": "Сфера, левый глаз", "value": -1.25, "unit": "дптр"}], "source": "demo_016.jpg"},
+    {"type": "visit", "date": "2014-09-10", "title": "ОРВИ, острый фарингит", "text": "Боль в горле, температура до 38,1", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Парацетамол · при температуре выше 38,5", "Полоскание горла · 5 р/д"], "source": "demo_020.jpg"},
+    {"type": "visit", "date": "2014-09-21", "title": "ОРВИ, острый фарингит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_022.jpg"},
+    {"type": "visit", "date": "2014-11-08", "title": "ОРВИ", "text": "Слабость, температура до 38,4", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "uncertain": true, "source": "demo_023.jpg"},
+    {"type": "visit", "date": "2014-11-17", "title": "ОРВИ, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_024.jpg"},
+    {"type": "visit", "date": "2015-08-07", "title": "Здоров", "text": "Осмотр перед учебным годом", "specialist": "Педиатр", "source": "demo_091.jpg"},
+    {"type": "visit", "date": "2015-09-07", "title": "ОРВИ, острый ринит", "text": "Насморк, температура до 37,6", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_025.jpg"},
+    {"type": "visit", "date": "2015-09-11", "title": "ОРВИ, острый ринит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_026.jpg"},
+    {"type": "visit", "date": "2015-09-14", "title": "Миопия слабой степени обоих глаз", "text": "Контроль зрения", "specialist": "Окулист", "systems": ["eye"], "source": "demo_018.jpg"},
+    {"type": "lab", "date": "2015-09-14", "title": "Авторефрактометрия", "systems": ["eye"], "lab": [{"name": "Сфера, правый глаз", "value": -1.5, "unit": "дптр"}, {"name": "Сфера, левый глаз", "value": -1.75, "unit": "дптр"}], "source": "demo_020.jpg"},
+    {"type": "visit", "date": "2015-09-15", "title": "ОРВИ, острый ринит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_028.jpg"},
+    {"type": "lab", "date": "2015-09-15", "title": "Общий анализ крови", "systems": ["blood"], "lab": [{"name": "Гемоглобин (HGB)", "value": 138, "unit": "г/л", "min": 120, "max": 160}, {"name": "Лейкоциты (WBC)", "value": 5.9, "unit": "10^9/л", "min": 4.5, "max": 10}, {"name": "Эритроциты (RBC)", "value": 4.8, "unit": "10^12/л", "min": 4.1, "max": 5.5}, {"name": "Лимфоциты", "value": 35, "unit": "%", "min": 25, "max": 45}, {"name": "СОЭ", "value": 4, "unit": "мм/час", "min": 2, "max": 15}], "source": "demo_049.jpg"},
+    {"type": "lab", "date": "2015-09-15", "title": "Общий анализ мочи", "systems": ["uro"], "lab": [{"name": "Удельный вес", "value": "1018"}, {"name": "Белок", "value": "не обнаружен"}], "source": "demo_051.jpg"},
+    {"type": "imaging", "date": "2015-09-16", "title": "ЭКГ", "text": "Синусовый ритм, вариант нормы", "systems": ["blood"], "source": "demo_058.jpg"},
+    {"type": "visit", "date": "2015-09-18", "title": "Сколиотическая осанка", "text": "Плановый осмотр", "specialist": "Ортопед", "systems": ["bone"], "prescriptions": ["Плавание · 2 раза в неделю"], "source": "demo_108.jpg"},
+    {"type": "visit", "date": "2016-03-15", "title": "ОРВИ", "text": "Слабость, температура до 38,4", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Парацетамол · при температуре выше 38,5", "Полоскание горла · 5 р/д"], "source": "demo_029.jpg"},
+    {"type": "visit", "date": "2016-03-18", "title": "ОРВИ, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_031.jpg"},
+    {"type": "visit", "date": "2016-03-23", "title": "ОРВИ, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_032.jpg"},
+    {"type": "visit", "date": "2016-04-11", "title": "Острый конъюнктивит правого глаза", "text": "Покраснение, слезотечение", "specialist": "Педиатр · на дому", "systems": ["eye"], "acute": ["eye"], "prescriptions": ["Глазные капли · 7 дней"], "uncertain": true, "source": "demo_063.jpg"},
+    {"type": "visit", "date": "2016-04-21", "title": "Острый конъюнктивит правого глаза, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["eye"], "acute": ["eye"], "recovered": true, "source": "demo_064.jpg"},
+    {"type": "visit", "date": "2016-08-17", "title": "Здоров", "text": "Осмотр перед учебным годом", "specialist": "Педиатр", "source": "demo_092.jpg"},
+    {"type": "visit", "date": "2016-09-12", "title": "Миопия слабой степени обоих глаз", "text": "Контроль зрения", "specialist": "Окулист", "systems": ["eye"], "source": "demo_021.jpg"},
+    {"type": "lab", "date": "2016-09-12", "title": "Авторефрактометрия", "systems": ["eye"], "lab": [{"name": "Сфера, правый глаз", "value": -2.0, "unit": "дптр"}, {"name": "Сфера, левый глаз", "value": -2.0, "unit": "дптр"}], "source": "demo_023.jpg"},
+    {"type": "visit", "date": "2016-10-08", "title": "Острый бронхит", "text": "Влажный кашель, температура до 38,0", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_034.jpg"},
+    {"type": "visit", "date": "2016-10-19", "title": "Острый бронхит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_035.jpg"},
+    {"type": "vaccine", "date": "2017-03-14", "title": "АДС-М (R)", "text": "Реакции нет", "systems": ["inf"], "source": "demo_076.jpg"},
+    {"type": "visit", "date": "2017-05-15", "title": "Аллергический ринит, сезонный", "text": "Лёгкие симптомы", "specialist": "Аллерголог", "systems": ["skin"], "prescriptions": ["Антигистаминный препарат · 14 дней"], "source": "demo_116.jpg"},
+    {"type": "visit", "date": "2017-08-10", "title": "Здоров", "text": "Осмотр перед учебным годом", "specialist": "Педиатр", "source": "demo_094.jpg"},
+    {"type": "visit", "date": "2017-09-11", "title": "Миопия слабой степени обоих глаз", "text": "Контроль зрения", "specialist": "Окулист", "systems": ["eye"], "source": "demo_024.jpg"},
+    {"type": "lab", "date": "2017-09-11", "title": "Авторефрактометрия", "systems": ["eye"], "lab": [{"name": "Сфера, правый глаз", "value": -2.25, "unit": "дптр"}, {"name": "Сфера, левый глаз", "value": -2.5, "unit": "дптр"}], "source": "demo_025.jpg"},
+    {"type": "visit", "date": "2017-09-18", "title": "Сколиотическая осанка", "text": "Плановый осмотр", "specialist": "Ортопед", "systems": ["bone"], "prescriptions": ["Плавание · 2 раза в неделю"], "source": "demo_109.jpg"},
+    {"type": "visit", "date": "2017-12-10", "title": "ОРВИ, острый фарингит", "text": "Боль в горле, температура до 38,1", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_036.jpg"},
+    {"type": "visit", "date": "2017-12-14", "title": "ОРВИ, острый фарингит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_038.jpg"},
+    {"type": "visit", "date": "2017-12-21", "title": "ОРВИ, острый фарингит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_039.jpg"},
+    {"type": "imaging", "date": "2018-03-05", "title": "УЗИ органов брюшной полости", "text": "Без патологии", "systems": ["gi"], "source": "demo_006.jpg"},
+    {"type": "lab", "date": "2018-03-06", "title": "Общий анализ крови", "systems": ["blood"], "lab": [{"name": "Гемоглобин (HGB)", "value": 147, "unit": "г/л", "min": 125, "max": 165}, {"name": "Лейкоциты (WBC)", "value": 6.4, "unit": "10^9/л", "min": 4.2, "max": 9.5}, {"name": "Эритроциты (RBC)", "value": 5.0, "unit": "10^12/л", "min": 4.2, "max": 5.6}, {"name": "Лимфоциты", "value": 33, "unit": "%", "min": 22, "max": 42}, {"name": "СОЭ", "value": 3, "unit": "мм/час", "min": 2, "max": 15}], "source": "demo_053.jpg"},
+    {"type": "lab", "date": "2018-03-06", "title": "Общий анализ мочи", "systems": ["uro"], "lab": [{"name": "Удельный вес", "value": "1018"}, {"name": "Белок", "value": "не обнаружен"}], "source": "demo_054.jpg"},
+    {"type": "visit", "date": "2018-03-11", "title": "ОРВИ, острый фарингит", "text": "Боль в горле, температура до 38,1", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Ингаляции с физраствором · 5 дней", "Обильное питьё"], "source": "demo_040.jpg"},
+    {"type": "visit", "date": "2018-03-15", "title": "ОРВИ, острый фарингит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_041.jpg"},
+    {"type": "visit", "date": "2018-03-19", "title": "ОРВИ, острый фарингит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_043.jpg"},
+    {"type": "visit", "date": "2018-05-22", "title": "Ушиб правого колена", "text": "После футбола", "specialist": "Ортопед", "systems": ["bone"], "prescriptions": ["Покой · 10 дней"], "source": "demo_110.jpg"},
+    {"type": "visit", "date": "2018-08-24", "title": "Здоров", "text": "Осмотр перед учебным годом", "specialist": "Педиатр", "source": "demo_095.jpg"},
+    {"type": "visit", "date": "2018-09-17", "title": "Миопия слабой степени обоих глаз", "text": "Контроль зрения", "specialist": "Окулист", "systems": ["eye"], "source": "demo_026.jpg"},
+    {"type": "lab", "date": "2018-09-17", "title": "Авторефрактометрия", "systems": ["eye"], "lab": [{"name": "Сфера, правый глаз", "value": -2.25, "unit": "дптр"}, {"name": "Сфера, левый глаз", "value": -2.5, "unit": "дптр"}], "source": "demo_027.jpg"},
+    {"type": "visit", "date": "2019-01-11", "title": "ОРВИ, острый ринит", "text": "Насморк, температура до 37,6", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Парацетамол · при температуре выше 38,5", "Полоскание горла · 5 р/д"], "source": "demo_044.jpg"},
+    {"type": "visit", "date": "2019-01-15", "title": "ОРВИ, острый ринит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_045.jpg"},
+    {"type": "visit", "date": "2019-01-20", "title": "ОРВИ, острый ринит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_046.jpg"},
+    {"type": "visit", "date": "2019-08-07", "title": "Здоров", "text": "Осмотр перед учебным годом", "specialist": "Педиатр", "source": "demo_096.jpg"},
+    {"type": "visit", "date": "2019-09-16", "title": "Миопия слабой степени обоих глаз", "text": "Контроль зрения", "specialist": "Окулист", "systems": ["eye"], "source": "demo_029.jpg"},
+    {"type": "lab", "date": "2019-09-16", "title": "Авторефрактометрия", "systems": ["eye"], "lab": [{"name": "Сфера, правый глаз", "value": -2.5, "unit": "дптр"}, {"name": "Сфера, левый глаз", "value": -2.5, "unit": "дптр"}], "source": "demo_031.jpg"},
+    {"type": "visit", "date": "2019-10-10", "title": "Острый бронхит", "text": "Влажный кашель, температура до 38,0", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Парацетамол · при температуре выше 38,5", "Полоскание горла · 5 р/д"], "source": "demo_048.jpg"},
+    {"type": "visit", "date": "2019-10-14", "title": "Острый бронхит, улучшение", "text": "Температура нормальная, самочувствие лучше", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "source": "demo_049.jpg"},
+    {"type": "visit", "date": "2019-10-20", "title": "Острый бронхит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_051.jpg"},
+    {"type": "visit", "date": "2020-02-08", "title": "Острый бронхит", "text": "Влажный кашель, температура до 38,0", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "source": "demo_052.jpg"},
+    {"type": "visit", "date": "2020-02-18", "title": "Острый бронхит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_053.jpg"},
+    {"type": "lab", "date": "2020-02-25", "title": "Общий анализ крови", "systems": ["blood"], "lab": [{"name": "Гемоглобин (HGB)", "value": 151, "unit": "г/л", "min": 130, "max": 170}, {"name": "Лейкоциты (WBC)", "value": 5.7, "unit": "10^9/л", "min": 4.0, "max": 9.0}, {"name": "Эритроциты (RBC)", "value": 5.1, "unit": "10^12/л", "min": 4.3, "max": 5.7}, {"name": "Лимфоциты", "value": 31, "unit": "%", "min": 20, "max": 40}, {"name": "СОЭ", "value": 4, "unit": "мм/час", "min": 2, "max": 15}], "source": "demo_055.jpg"},
+    {"type": "lab", "date": "2020-02-25", "title": "Общий анализ мочи", "systems": ["uro"], "lab": [{"name": "Удельный вес", "value": "1018"}, {"name": "Белок", "value": "не обнаружен"}], "source": "demo_057.jpg"},
+    {"type": "visit", "date": "2020-07-20", "title": "Здоров", "text": "Справка о состоянии здоровья", "specialist": "Педиатр", "source": "demo_077.jpg"}
+  ]
+}

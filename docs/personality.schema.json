@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Personality data",
+  "type": "object",
+  "required": ["version", "person", "records"],
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$", "description": "ГГГГ, ГГГГ-ММ или ГГГГ-ММ-ДД" },
+    "fullDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "ids": { "type": "array", "items": { "type": "string" } },
+    "lab": {
+      "type": "object", "required": ["name", "value"], "additionalProperties": false,
+      "properties": { "name": { "type": "string" }, "value": { "type": ["number", "string"] }, "unit": { "type": "string" }, "min": { "type": "number" }, "max": { "type": "number" }, "norm": { "type": "string" }, "uncertain": { "type": "boolean" } }
+    },
+    "record": {
+      "type": "object", "required": ["type"], "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["visit", "diagnosis", "lab", "imaging", "event", "vaccine", "allergy", "prescription"] },
+        "date": { "$ref": "#/$defs/date" }, "dateUncertain": { "type": "boolean" }, "uncertain": { "type": "boolean" },
+        "systems": { "$ref": "#/$defs/ids" }, "spots": { "$ref": "#/$defs/ids" }, "title": { "type": "string" }, "text": { "type": "string" },
+        "specialist": { "type": "string" }, "prescriptions": { "type": "array", "items": { "type": "string" } }, "lab": { "type": "array", "items": { "$ref": "#/$defs/lab" } },
+        "acute": { "$ref": "#/$defs/ids" }, "recovered": { "type": "boolean" }, "newEpisode": { "type": "boolean" }, "source": { "type": "string" }
+      }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "person": { "type": "object", "required": ["birth"], "properties": { "birth": { "$ref": "#/$defs/fullDate" }, "lastRecord": { "$ref": "#/$defs/fullDate" } } },
+    "source": { "type": "object", "properties": { "pages": { "type": "integer" }, "unclear": { "type": "integer" } } },
+    "records": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/record" } },
+    "growth": { "type": "array", "items": { "type": "object", "required": ["date"], "properties": { "date": { "$ref": "#/$defs/date" }, "weightKg": { "type": "number" }, "heightCm": { "type": "number" }, "uncertain": { "type": "boolean" } } } },
+    "milestones": { "type": "array", "items": { "type": "object", "required": ["date", "title"], "properties": { "date": { "$ref": "#/$defs/date" }, "title": { "type": "string" }, "system": { "type": "string" }, "text": { "type": "string" } } } },
+    "systems": { "type": "array", "items": { "type": "object", "required": ["id", "name"], "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "description": { "type": "string" } } } },
+    "spots": { "type": "array", "items": { "type": "object", "required": ["id", "system", "name", "anchor"], "properties": { "id": { "type": "string" }, "system": { "type": "string" }, "name": { "type": "string" }, "anchor": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }, "radius": { "type": "number" } } } },
+    "charts": { "type": "array", "items": { "type": "object", "required": ["system", "title", "series"], "properties": { "system": { "type": "string" }, "title": { "type": "string" }, "unit": { "type": "string" }, "note": { "type": "string" }, "series": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "type": "object", "required": ["lab"], "properties": { "lab": { "type": "string" }, "name": { "type": "string" } } } } } } }
+  }
+}

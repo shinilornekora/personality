@@ -1,0 +1,7 @@
+node_modules/
+# личные данные: никогда не коммитить
+data/
+dist/
+*.html
+!src/index.html
+.DS_Store

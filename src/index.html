@@ -1,0 +1,9 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:"><title>Personality</title><style>/*CSS*/</style></head>
+<body data-screen="boot" data-mode="body"><canvas id="gl"></canvas><div id="grid"></div><svg id="lines" aria-hidden="true"></svg>
+<div id="nogl" hidden>3D не запустилось: в браузере выключено аппаратное ускорение (WebGL). История и архив работают без фигуры.</div>
+<main id="home"><h1>Personality</h1><button id="open" class="btn"><i class="sq"></i>Открыть: здоровье</button></main>
+<section id="health" aria-label="Здоровье">
+<nav id="top"><button id="back" class="btn">Назад</button><h1>Здоровье</h1><div role="tablist" class="tabs"><button class="tab" role="tab" data-m="body">Тело</button><button class="tab" role="tab" data-m="path">Траектория</button><button class="tab" role="tab" data-m="arch">Архив</button></div><button id="full" class="btn">На весь экран</button></nav>
+<aside id="left"></aside><div id="ov"></div><aside id="panel" aria-label="Подробности"></aside><div id="arch"></div>
+<div id="dock"><div id="dh"><button id="play" class="btn" aria-pressed="false">Проиграть жизнь</button><div id="age"></div><p id="dockn">Кривая показывает, сколько острых болезней началось за предыдущие 12 месяцев. Эпизод: идущие подряд записи об одной болезни. Диагнозы взяты из записей; пустое место значит «нет записи», а не «был здоров». <span id="fign"></span></p></div><div id="tl" tabindex="0" role="slider" aria-label="Возраст" aria-valuemin="0" aria-valuemax="17.4"></div></div>
+</section><div id="tip" hidden></div><script>/*JS*/</script></body></html>

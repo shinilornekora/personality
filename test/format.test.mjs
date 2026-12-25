@@ -1,0 +1,14 @@
+import test from'node:test';import assert from'node:assert/strict';import fs from'node:fs';
+import{normalize,readDate}from'../src/normalize.mjs';import{validate}from'../tools/validate.mjs';
+const rec=(date,o={})=>({type:'visit',date,title:'ОРВИ',systems:['resp'],acute:['resp'],source:'x',...o});
+const doc=(records,o={})=>({version:1,person:{birth:'2000-01-01'},records,...o});
+test('демо проходит проверку без ошибок и предупреждений',()=>{const r=validate(JSON.parse(fs.readFileSync(new URL('../examples/demo.json',import.meta.url))));assert.deepEqual(r,{errors:[],warnings:[]});});
+test('неполная дата помечается неуверенной',()=>{assert.equal(readDate('2007').q,true);assert.equal(readDate('2007-05').dl,'май 2007');assert.equal(readDate('2007-05-14').dl,'14.05.2007');assert.equal(normalize(doc([rec('2007-05')])).rec[0].q,1);});
+test('записи об одной болезни складываются в эпизод',()=>{const n=normalize(doc([rec('2007-01-01'),rec('2007-01-05'),rec('2007-01-12',{recovered:true})]));assert.equal(n.ep.length,1);assert.equal(n.ep[0].n.length,3);});
+test('после выздоровления начинается новый эпизод',()=>assert.equal(normalize(doc([rec('2007-01-01'),rec('2007-01-08',{recovered:true}),rec('2007-01-20')])).ep.length,2));
+test('перерыв больше 21 дня начинает новый эпизод',()=>assert.equal(normalize(doc([rec('2007-01-01'),rec('2007-01-25')])).ep.length,2));
+test('newEpisode разделяет соседние болезни',()=>assert.equal(normalize(doc([rec('2007-01-01'),rec('2007-01-10',{newEpisode:true})])).ep.length,2));
+test('болезнь в двух системах считается один раз',()=>assert.equal(normalize(doc([rec('2007-01-01',{systems:['resp','inf'],acute:['resp','inf']})])).ep.filter(e=>!e.sub).length,1));
+test('проверка ловит ошибки',()=>{const bad=(r,re)=>assert.match(validate(doc([r])).errors.join('\n'),re);
+  bad(rec('2007-02-30'),/дата/);bad(rec('1999-01-01'),/раньше рождения/);bad(rec('2007-01-01',{systems:['нет'],acute:[]}),/нет системы/);bad(rec('2007-01-01',{systems:[]}),/acute/);bad(rec('2007-01-01',{type:'x'}),/type/);bad(rec('2007-01-01',{lab:[{name:'Гемоглобин',value:1,min:2}]}),/min и max/);});
+test('проверка замечает личные данные',()=>assert.match(validate(doc([rec('2007-01-01',{text:'тел. 8 900 000-00-00'})])).warnings.join(),/телефона/));
