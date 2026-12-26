@@ -18,7 +18,8 @@
         "date": { "$ref": "#/$defs/date" }, "dateUncertain": { "type": "boolean" }, "uncertain": { "type": "boolean" },
         "systems": { "$ref": "#/$defs/ids" }, "spots": { "$ref": "#/$defs/ids" }, "title": { "type": "string" }, "text": { "type": "string" },
         "specialist": { "type": "string" }, "prescriptions": { "type": "array", "items": { "type": "string" } }, "lab": { "type": "array", "items": { "$ref": "#/$defs/lab" } },
-        "acute": { "$ref": "#/$defs/ids" }, "recovered": { "type": "boolean" }, "newEpisode": { "type": "boolean" }, "source": { "type": "string" }
+        "acute": { "$ref": "#/$defs/ids" }, "recovered": { "type": "boolean" }, "newEpisode": { "type": "boolean" }, "source": { "type": "string" },
+        "files": { "type": "array", "items": { "type": "string" }, "description": "Paths to images of the document, relative to this file" }
       }
     }
   },
@@ -27,7 +28,7 @@
     "version": { "const": 1 },
     "language": { "enum": ["ru", "en", "zh"], "description": "Language of the records" },
     "translations": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } }, "description": "Per language: string from this file -> its translation" },
-    "person": { "type": "object", "required": ["birth"], "properties": { "birth": { "$ref": "#/$defs/fullDate" }, "lastRecord": { "$ref": "#/$defs/fullDate" } } },
+    "person": { "type": "object", "required": ["birth"], "properties": { "birth": { "$ref": "#/$defs/fullDate" }, "lastRecord": { "$ref": "#/$defs/fullDate" }, "kind": { "enum": ["human", "dog", "cat", "rabbit", "ferret", "rodent", "bird", "other"] }, "sex": { "enum": ["f", "m"] }, "name": { "type": "string" } } },
     "source": { "type": "object", "properties": { "pages": { "type": "integer" }, "unclear": { "type": "integer" } } },
     "records": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/record" } },
     "growth": { "type": "array", "items": { "type": "object", "required": ["date"], "properties": { "date": { "$ref": "#/$defs/date" }, "weightKg": { "type": "number" }, "heightCm": { "type": "number" }, "uncertain": { "type": "boolean" } } } },

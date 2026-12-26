@@ -1,3 +1,4 @@
+import {LOCAL_SPOTS} from './local.mjs';
 /* Точки на теле: якорь на фигуре и слова, по которым запись к ней относится. Слова ищутся сразу на трёх языках.
    re: заголовок записи; all: ещё и текст; raw: заголовок и текст вместе с аллергическим ринитом, который для остальных точек вырезается. */
 const strip=s=>(s||'').toLowerCase()
@@ -16,8 +17,8 @@ export const SPOTS=[
  {id:'liver',sys:'gi',a:[-.03,.655,.03],r:.05,re:/джвп|желчн|gall ?bladder|gallstone|biliary|cholecyst|胆/,all:1},
  {id:'stomach',sys:'gi',a:[.034,.655,.03],r:.05,re:/гастро(?!энтеролог)|гастрит|эгдс|gastri[ct]|gastro(?!enterolog)|\begd\b|stomach|胃/},
  {id:'gut',sys:'gi',a:[.0,.575,.03],r:.065,re:/дисбиоз|кишечн|энтерит|абдоминальн|копро|кал на|кала|bowel|intestin|enteritis|colitis|abdominal (pain|colic)|diarrh|stool|肠|腹痛|腹泻|大便|粪便|便秘|便常规/},
- {id:'eyeL',sys:'eye',a:'l-eye',r:.02,re:new RegExp(`левого глаза|\\bos\\b|халаз[а-я]* нижнего века слева|${MYO}|${en('left','eye|eyelid')}|both eyes|左眼|双眼`)},
- {id:'eyeR',sys:'eye',a:'r-eye',r:.02,re:new RegExp(`века od|${MYO}|конъюнктивит(?! левого)|conjunctivitis(?![^.]*\\bleft\\b)|${en('right','eye|eyelid')}|both eyes|右眼|双眼|(?<!左眼[^，。]{0,4})结膜炎`)},
+ {id:'eyeL',sys:'eye',a:'l-eye',r:.02,re:new RegExp(`левого глаза|\\bos\\b|(?:глаз|век)[а-я]*[^.,;]{0,12} слева|${MYO}|${en('left','eye|eyelid')}|both eyes|左眼|双眼`)},
+ {id:'eyeR',sys:'eye',a:'r-eye',r:.02,re:new RegExp(`правого глаза|\\bod\\b|(?:глаз|век)[а-я]*[^.,;]{0,12} справа|${MYO}|конъюнктивит(?! левого)|conjunctivitis(?![^.]*\\bleft\\b)|${en('right','eye|eyelid')}|both eyes|右眼|双眼|(?<!左眼[^，。]{0,4})结膜炎`)},
  {id:'skin',sys:'skin',a:{j:'l-elbow',o:[.0,.02,.03]},r:.05,re:/дерматит|крапивниц|сыпь|dermatitis|eczema|urticaria|hives|rash|皮炎|湿疹|荨麻疹|皮疹/,all:1},
  {id:'allergy',sys:'skin',a:{j:'head',o:[0,-.005,.075]},r:.035,raw:/аллергическ\S* (персист\S* )?ринит|пробы|эозинофилы|allergic rhinitis|hay ?fever|(prick|skin|allergy) test|eosinophil|(过敏性|变应性)鼻炎|花粉症|皮试|点刺|过敏原|嗜酸/},
  {id:'clav',sys:'bone',a:{j:'r-clavicle',o:[-.04,.0,.05]},r:.04,re:new RegExp(`(?<!левой )ключиц|${en('right',CL)}|${zh('右','锁骨')}`)},
@@ -33,7 +34,16 @@ export const SPOTS=[
  {id:'uro',sys:'uro',a:[0,.535,.045],r:.05,re:/яич|мошон|простат|почк|почек|мочев|цистит|testic|scrot|prostat|kidney|renal|bladder|cystitis|urinary|睾|阴囊|前列腺|肾|膀胱|尿路/,all:1},
  {id:'nerv',sys:'neuro',a:[0,.965,.01],r:.06,re:/пэп|дистони|невротич|нервной|нервная|нс нет|dystonia|neuro|nervous|migraine|headache|encephal|神经|肌张力|头痛|脑炎|脑电|脑震荡/},
  {id:'hema',sys:'blood',a:[.018,.716,.035],r:.05,re:/анализ крови|биохимия|экг|пульсокс|blood (count|test|panel)|\bcbc\b|biochemi|\becg\b|\bekg\b|oximetry|血常规|血液|生化|心电图|血氧/},
- {id:'immun',sys:'inf',a:[0,.79,.03],r:.05,re:/ветрян|скарлатин|краснух|кор[ьи]|манту|инфекц|лимфаден|chicken ?pox|varicella|scarlet fever|rubella|measles|mantoux|tuberculin|infection|lymphaden|水痘|猩红热|风疹|麻疹|结核菌素|感染|淋巴结/}];
+ {id:'immun',sys:'inf',a:[0,.79,.03],r:.05,re:/ветрян|скарлатин|краснух|кор[ьи]|манту|инфекц|лимфаден|chicken ?pox|varicella|scarlet fever|rubella|measles|mantoux|tuberculin|infection|lymphaden|水痘|猩红热|风疹|麻疹|结核菌素|感染|淋巴结/},
+ {id:'esoph',sys:'gi',a:[0,.755,-.01],r:.045,re:/эзофаг|рефлюкс|гэрб|пищевод|reflux|gerd|oesophag|esophag|食管|反流/},
+ {id:'fem',sys:'fem',a:[0,.545,.045],r:.05,re:/./}];
 export const SPOT_IDS=SPOTS.map(s=>s.id);
 /** Запись попадает в точку либо по явному списку sp, либо по словам в тексте. */
 export const inSpot=(p,r)=>r.s.includes(p.sys)&&(r.sp?r.sp.includes(p.id):!!(p.raw?p.raw.test(`${r.dx||''} ${r.x||''}`.toLowerCase()):p.re?.test(strip(r.dx)+(p.all?' '+strip(r.x):''))));
+
+/* Свои слова из local.mjs заменяют общие, но только для основной карты. */
+export function personal(){if(LOCAL_SPOTS)for(const p of SPOTS){delete p.re;delete p.raw;delete p.all;Object.assign(p,LOCAL_SPOTS[p.id]||{re:/(?!)/});}}
+
+/* Животные: те же точки на суставах их фигуры. Ключиц у них нет. */
+const BEAST={nose:'nose',throat:'throat',lungs:'l-lung',liver:'liver',stomach:'stomach',gut:'gut',eyeL:'l-eye',eyeR:'r-eye',skin:'skin',allergy:'nose',nosebone:'nose',spine:'back',achR:'r-ankle',achL:'l-ankle',wristR:'r-hand',kneeL:'l-knee',wrist:'l-hand',knee:'r-knee',uro:'bladder',nerv:'brain',hema:'heart',immun:'immun',esoph:'throat',fem:'bladder'};
+export const beast=a=>a.filter(p=>BEAST[p.id]).map(p=>({...p,a:BEAST[p.id]}));

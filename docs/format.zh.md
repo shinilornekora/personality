@@ -19,6 +19,8 @@
 
 必填：`version`、`person.birth` 和至少一条记录。未填写 `lastRecord` 时，使用最后一条记录的日期。
 
+`person` 还可以包含 `sex`（`f` 或 `m`，省略时为男性）、`name` 和 `kind`：`human`、`dog`、`cat`、`rabbit`、`ferret`、`rodent`、`bird` 或 `other`。人体或动物模型以及疫苗计划由此决定。
+
 ## 记录：`records`
 
 | 字段 | 含义 |
@@ -36,13 +38,14 @@
 | `lab` | 化验指标：`name`、`value`、`unit`、`min`、`max`（同一化验单上的参考范围）、`norm`（文字形式的参考值）、`uncertain` |
 | `uncertain`、`dateUncertain` | 内容或日期难以辨认。该记录会以虚线框出 |
 | `source` | 记录来源：文件名、页码。显示在卡片上 |
+| `files` | 文件图片（jpg、png、webp、gif）：相对于 JSON 文件的路径列表。图片会写入 HTML，并在记录处打开。PDF 请逐页存为图片 |
 
 ## 系统与标记点
 
 | 系统 | 名称 | 内置标记点 |
 |---|---|---|
 | `resp` | 呼吸系统 | `nose`、`throat`、`lungs` |
-| `gi` | 消化系统 | `liver`（胆囊）、`stomach`、`gut` |
+| `gi` | 消化系统 | `liver`（胆囊）、`stomach`、`gut`、`esoph`（食管） |
 | `inf` | 感染与疫苗 | `immun` |
 | `eye` | 视力 | `eyeL`、`eyeR` |
 | `skin` | 过敏与皮肤 | `skin`、`allergy` |
@@ -50,6 +53,7 @@
 | `uro` | 泌尿生殖系统 | `uro` |
 | `blood` | 血液与心脏 | `hema` |
 | `neuro` | 神经系统 | `nerv` |
+| `fem` | 女性健康 | `fem` |
 
 没有记录的系统不会显示。可以给内置系统改名、添加自己的系统，并设置自己的标记点：
 
@@ -58,7 +62,7 @@
 "spots": [{ "id": "jaw", "system": "teeth", "name": "颌骨", "anchor": [0, 0.885, 0.03], "radius": 0.04 }]
 ```
 
-`anchor` 是高度为 1 的成人模型上的位置：`x` 指向观看者右侧（即身体左侧），`y` 从地面向上，`z` 朝向观看者。人体成长时，标记点会自动移动。标记点最多 32 个，其中 24 个为内置。
+`anchor` 是高度为 1 的成人模型上的位置：`x` 指向观看者右侧（即身体左侧），`y` 从地面向上，`z` 朝向观看者。人体成长时，标记点会自动移动。标记点最多 32 个，其中 26 个为内置。
 
 ## 其他内容
 

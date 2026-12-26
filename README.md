@@ -16,6 +16,24 @@ The interface speaks English, Russian and Chinese; switch in the corner of the s
 |---|---|
 | ![Body](docs/img/en/body.jpg) | ![Trajectory](docs/img/en/path.jpg) |
 
+## What it can do
+
+| Lab results explained | Vaccines |
+|---|---|
+| ![Lab results](docs/img/en/labs.jpg) | ![Vaccines](docs/img/en/vax.jpg) |
+
+- **Search** (Ctrl+K): a medicine, a lab marker, a vaccine, a diagnosis or a year, in one box.
+- **Medicines**: everything prescribed, grouped by purpose, with a warning when an allergy to it is on record.
+- **Lab results**: what each marker means, what is out of the range printed on the form, and how it changed.
+- **Vaccines**: what is done and what to check. The schedule for people is the Russian national one; for dogs, cats, rabbits and ferrets there are general recommendations.
+- **Reminders** that can be saved to a calendar as an `.ics` file.
+- **Source documents**: a picture of the page opens right at the record.
+- **Profiles** for children and animals: a female and a male figure, a dog, a cat, a rabbit, a ferret, a rodent and a bird. Records can be added and edited in the app; they stay in your browser.
+- **Documents**: a second section for passports, diplomas, contracts and accounts. Everything in it is encrypted with your password inside the browser.
+- **A password for the whole file**: open “My record” and choose “Lock the record with a password”. You get a second HTML file in which the records and the document pictures are encrypted (AES-256-GCM, the key comes from the password through PBKDF2). A forgotten password cannot be recovered.
+
+![A record with its document](docs/img/en/record.jpg)
+
 ## See the demo
 
 You need [Node.js](https://nodejs.org) 20 or newer.
@@ -60,16 +78,17 @@ documents  →  data/person.json  →  validation  →  dist/Personality.html
 | `examples/` | Demo: an invented person |
 | `src/` | Interface and 3D scene |
 | `tools/` | Validation and build |
-| `mesh/` | The figure that grows from a baby to an adult |
+| `mesh/` | Figures of people and animals that grow up |
 
 ## Do not publish by accident
 
-`data/` and `dist/` are excluded from commits. The built HTML contains the entire history, so do not publish it or send it to people you do not trust. Use the demo to show the app.
+`data/` and `dist/` are excluded from commits. The built HTML contains the entire history, so do not publish it or send it to people you do not trust. Use the demo to show the app. If someone else can reach your computer, keep the password-locked copy and delete the open one.
 
 ## Not there yet
 
-- There is one figure, schematic and male.
-- The ring has one section, Health. It can split into several, but their screens are not written yet.
+- The vaccination schedule for people covers only Russia.
+- The medicine list in `src/drugs.mjs` is short and general. A medicine it does not know is still shown, under “Other”.
+- Records added in the app live in one browser. Save a copy to move them.
 
 This is a personal archive, not a medical app: it makes no diagnoses and does not rate your health.
 

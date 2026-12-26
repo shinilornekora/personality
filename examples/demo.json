@@ -4,7 +4,8 @@
   "language": "ru",
   "person": {
     "birth": "2003-02-10",
-    "lastRecord": "2020-07-20"
+    "lastRecord": "2020-07-20",
+    "sex": "m"
   },
   "source": {
     "pages": 120,
@@ -405,7 +406,7 @@
     {"type": "visit", "date": "2019-10-20", "title": "Острый бронхит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_051.jpg"},
     {"type": "visit", "date": "2020-02-08", "title": "Острый бронхит", "text": "Влажный кашель, температура до 38,0", "specialist": "Педиатр · на дому", "systems": ["resp"], "acute": ["resp"], "prescriptions": ["Обильное питьё", "Промывание носа солевым раствором · 4 р/д"], "source": "demo_052.jpg"},
     {"type": "visit", "date": "2020-02-18", "title": "Острый бронхит, выздоровление", "text": "Жалоб нет", "specialist": "Педиатр", "systems": ["resp"], "acute": ["resp"], "recovered": true, "source": "demo_053.jpg"},
-    {"type": "lab", "date": "2020-02-25", "title": "Общий анализ крови", "systems": ["blood"], "lab": [{"name": "Гемоглобин (HGB)", "value": 151, "unit": "г/л", "min": 130, "max": 170}, {"name": "Лейкоциты (WBC)", "value": 5.7, "unit": "10^9/л", "min": 4.0, "max": 9.0}, {"name": "Эритроциты (RBC)", "value": 5.1, "unit": "10^12/л", "min": 4.3, "max": 5.7}, {"name": "Лимфоциты", "value": 31, "unit": "%", "min": 20, "max": 40}, {"name": "СОЭ", "value": 4, "unit": "мм/час", "min": 2, "max": 15}], "source": "demo_055.jpg"},
+    {"type": "lab", "date": "2020-02-25", "title": "Общий анализ крови", "systems": ["blood"], "lab": [{"name": "Гемоглобин (HGB)", "value": 151, "unit": "г/л", "min": 130, "max": 170}, {"name": "Лейкоциты (WBC)", "value": 5.7, "unit": "10^9/л", "min": 4.0, "max": 9.0}, {"name": "Эритроциты (RBC)", "value": 5.1, "unit": "10^12/л", "min": 4.3, "max": 5.7}, {"name": "Лимфоциты", "value": 31, "unit": "%", "min": 20, "max": 40}, {"name": "СОЭ", "value": 4, "unit": "мм/час", "min": 2, "max": 15}], "source": "demo_055.jpg", "files": ["scans/demo_055.png"]},
     {"type": "lab", "date": "2020-02-25", "title": "Общий анализ мочи", "systems": ["uro"], "lab": [{"name": "Удельный вес", "value": "1018"}, {"name": "Белок", "value": "не обнаружен"}], "source": "demo_057.jpg"},
     {"type": "visit", "date": "2020-07-20", "title": "Здоров", "text": "Справка о состоянии здоровья", "specialist": "Педиатр", "source": "demo_077.jpg"}
   ],

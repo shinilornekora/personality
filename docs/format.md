@@ -19,6 +19,8 @@ One JSON file describes one person. A live example: [`examples/demo.json`](../ex
 
 `version`, `person.birth` and at least one record are required. Without `lastRecord` the date of the last record is used.
 
+`person` can also have `sex` (`f` or `m`, male if omitted), `name`, and `kind`: `human`, `dog`, `cat`, `rabbit`, `ferret`, `rodent`, `bird` or `other`. The figure and the vaccination schedule depend on them.
+
 ## Records: `records`
 
 | Field | Meaning |
@@ -36,13 +38,14 @@ One JSON file describes one person. A live example: [`examples/demo.json`](../ex
 | `lab` | Lab markers: `name`, `value`, `unit`, `min`, `max` (range from the same form), `norm` (range in words), `uncertain` |
 | `uncertain`, `dateUncertain` | Something, or the date, was hard to read. The record gets a dashed outline |
 | `source` | Where the record comes from: file name, page number. Shown on the card |
+| `files` | Images of the document (jpg, png, webp, gif): a list of paths relative to the JSON file. They are built into the HTML and open at the record. Save PDF pages as images |
 
 ## Systems and points
 
 | System | Name | Built-in points |
 |---|---|---|
 | `resp` | Breathing | `nose`, `throat`, `lungs` |
-| `gi` | Digestion | `liver` (gallbladder), `stomach`, `gut` |
+| `gi` | Digestion | `liver` (gallbladder), `stomach`, `gut`, `esoph` (oesophagus) |
 | `inf` | Infections and vaccines | `immun` |
 | `eye` | Vision | `eyeL`, `eyeR` |
 | `skin` | Allergy and skin | `skin`, `allergy` |
@@ -50,6 +53,7 @@ One JSON file describes one person. A live example: [`examples/demo.json`](../ex
 | `uro` | Urinary and genital | `uro` |
 | `blood` | Blood and heart | `hema` |
 | `neuro` | Nervous system | `nerv` |
+| `fem` | Women's health | `fem` |
 
 Systems without records are hidden. You can rename a built-in system, add your own, and place your own points:
 
@@ -58,7 +62,7 @@ Systems without records are hidden. You can rename a built-in system, add your o
 "spots": [{ "id": "jaw", "system": "teeth", "name": "Jaw", "anchor": [0, 0.885, 0.03], "radius": 0.04 }]
 ```
 
-`anchor` is a place on an adult figure of height 1: `x` to the viewer's right (the left side of the body), `y` up from the floor, `z` towards the viewer. The point moves by itself as the figure grows up. There can be at most 32 points, 24 of them built in.
+`anchor` is a place on an adult figure of height 1: `x` to the viewer's right (the left side of the body), `y` up from the floor, `z` towards the viewer. The point moves by itself as the figure grows up. There can be at most 32 points, 26 of them built in.
 
 ## Everything else
 

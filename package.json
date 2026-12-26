@@ -1,6 +1,6 @@
 {
   "name": "personality",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "A whole personal health history in one offline file: 3D figure, body systems and a life trajectory",
   "type": "module",

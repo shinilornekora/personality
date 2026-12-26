@@ -1,7 +1,8 @@
 // Превращает понятный формат из docs/format.md во внутренний, с которым работает интерфейс.
 const TYPES={visit:'v',diagnosis:'dx',lab:'lab',imaging:'im',event:'ev',vaccine:'vac',allergy:'al',prescription:'rx'};
 export const TYPE_IDS=Object.keys(TYPES);
-export const SYSTEM_IDS=['resp','gi','inf','eye','skin','bone','uro','blood','neuro'];
+export const SYSTEM_IDS=['resp','gi','inf','eye','skin','bone','uro','blood','neuro','fem'];
+export const KINDS=['human','dog','cat','rabbit','ferret','rodent','bird','other'];
 const DAY=864e5,ord=d=>Date.parse(d+'T00:00:00Z')/DAY;
 /** «2007», «2007-05» или «2007-05-14» -> дата для шкалы и признак неполной даты. Подпись dl остаётся как в файле, её оформляет интерфейс на своём языке. */
 export function readDate(s){
@@ -21,15 +22,18 @@ export function episodes(R){
   const seen=new Set();for(const e of out){e.sub=+e.n.some(i=>seen.has(i));e.n.forEach(i=>seen.add(i));} // одна болезнь в двух системах считается один раз
   return out;}
 
+/** Имя, под которым снимки записи лежат в собранном файле. */
+export const docKey=files=>files.join(', ');
+
 export function normalize(src){
   const R=src.records.map((r,k)=>{const t=readDate(r.date),lab=r.lab?.map(l=>[l.name,show(l.value),l.unit||'',l.norm||(l.min!=null&&l.max!=null?`${show(l.min)}–${show(l.max)}`:''),num(l.value),l.min!=null&&l.max!=null?[l.min,l.max]:null,+!!l.uncertain]);
-    const x={t:TYPES[r.type],d:t.d,dl:t.dl,q:+!!(r.uncertain||t.q||r.lab?.some(l=>l.uncertain)),dq:+!!(t.q||r.dateUncertain),s:r.systems||[],p:k+1,f:r.source||'',dx:r.title,x:r.text,who:r.specialist,a:r.acute||[],rec:+!!r.recovered,fresh:!!r.newEpisode};
-    if(r.dateUncertain)x.q=1;if(r.prescriptions?.length)x.rx=r.prescriptions;if(lab?.length)x.lab=lab;if(r.spots)x.sp=r.spots;return x;});
+    const x={t:TYPES[r.type],d:t.d,dl:t.dl,q:+!!(r.uncertain||t.q||r.lab?.some(l=>l.uncertain)),dq:+!!(t.q||r.dateUncertain),s:r.systems||[],p:k+1,f:r.source||r.files?.map(f=>f.split('/').pop()).join(', ')||'',dx:r.title,x:r.text,who:r.specialist,a:r.acute||[],rec:+!!r.recovered,fresh:!!r.newEpisode};
+    if(r.files?.length)x.k=docKey(r.files);if(r.dateUncertain)x.q=1;if(r.prescriptions?.length)x.rx=r.prescriptions;if(lab?.length)x.lab=lab;if(r.spots)x.sp=r.spots;return x;});
   R.sort((a,b)=>(a.d||'9999')<(b.d||'9999')?-1:(a.d||'9999')>(b.d||'9999')?1:0);R.forEach((r,i)=>r.i=i);
   const dated=R.filter(r=>r.d),t0=src.person.birth,t1=src.person.lastRecord||dated[dated.length-1].d;
   const ms=(src.milestones?.length?src.milestones:[{date:t0,key:'birth'},{date:t1,key:'end'}]).map(m=>[readDate(m.date).d,m.title||'',m.system||'',m.text||'',...(m.key?[m.key]:[])]).sort((a,b)=>a[0]<b[0]?-1:1);
   return{lang:src.language,tr:src.translations,rec:R,ep:episodes(R),an:(src.growth||[]).map(g=>({d:readDate(g.date).d,w:g.weightKg??null,h:g.heightCm??null,q:+!!g.uncertain})).sort((a,b)=>a.d<b.d?-1:1),pages:src.source?.pages??null,unclear:src.source?.unclear??null,
-    meta:{t0,t1,ms,systems:src.systems?.map(s=>({id:s.id,n:s.name,d:s.description||''})),spots:src.spots?.map(s=>({id:s.id,sys:s.system,n:s.name,a:s.anchor,r:s.radius||.05})),charts:src.charts||[]}};}
+    meta:{t0,t1,ms,kind:src.person.kind||'human',sex:src.person.sex||'',name:src.person.name||'',systems:src.systems?.map(s=>({id:s.id,n:s.name,d:s.description||''})),spots:src.spots?.map(s=>({id:s.id,sys:s.system,n:s.name,a:s.anchor,r:s.radius||.05})),charts:src.charts||[]}};}
 
 /** Все строки файла, которые видит человек: их можно перевести в translations. */
 export function texts(j){
